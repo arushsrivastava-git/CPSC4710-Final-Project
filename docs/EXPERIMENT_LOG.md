@@ -198,3 +198,8 @@ Nothing failed; fits are deterministic. Models for ResNet seed 0 saved to `artif
 - Also this session: one-fit benchmark of the Apple GPU (no speedup, D59); clean single-worker timing run (D56); `scripts/analyze_surrogates.py` first run
   (legend overlap in fig 4 fixed; `--timing_run` option added).
 - Written: `docs/SURROGATE_REPORT.md`, `docs/SURROGATE_MODELS.md`, `report/tables/surrogate_*.md`, `report/figures/surrogate_fig{1..6}_*.png`.
+
+### 2026-11-24 — Reports written for the earlier stages that lacked one
+`docs/TARGET_MODELS_REPORT.md` (datasets, ResNet training, per-seed accuracy and AUC, logistic-regression reference) and
+`docs/LOCAL_LINEARITY_REPORT.md` (linear surrogate vs ResNet, 5 sigmas, 3 seeds). No new runs: both are written from `runs/target_*`,
+`runs/reference_logreg/` and `runs/local_linearity_check*/`. README status rows for V0 and V1 to V3 updated (they still said "not scored" / "in progress").

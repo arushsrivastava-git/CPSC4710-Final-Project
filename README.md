@@ -500,9 +500,11 @@ Work completed so far (plan steps 1 to 5, 7, 8 partially, 9, 10):
 | IG, SmoothGrad, gradient x input, fid+/fid- metrics | `src/explainers/gradient.py`, `src/metrics/faithfulness.py` | done, tested (IG completeness verified) |
 | Baselines scored on all four datasets (3 ResNet seeds) | `scripts/run_baselines.py`, `runs/baselines*/` | done. **Corrected:** the linear surrogate fits MAGIC and Covertype poorly (replicated), but its fid+/fid- gap to IG is small and not stable across seeds; rank agreement with IG drops (see report) |
 | Baseline report (all proposal metrics and visualizations, plus extras) | `report/BASELINE_REPORT.md`, `report/figures/`, `report/tables/`, built by `scripts/analyze_baselines.py` and `scripts/build_report.py` | done |
-| Nonlinear surrogate V0 (output distillation), tuned | `src/surrogates/mlp.py`, `configs/surrogate_v0.yaml`, `docs/SURROGATE_V0.md` | done (validation points only; not yet scored on test points) |
-| Sobolev V1, cosine-gradient V2, distribution-matching V3: implemented and tuning | `docs/SURROGATE_V1_V3.md`, `configs/surrogate_tune_stage*.yaml` | in progress. V1/V2 lambda tuned (stage 1); V3 definition is a proposal needing group agreement (D41). No explainer or fid+/fid- run on any surrogate yet |
+| Nonlinear surrogate V0 (output distillation), tuned | `src/surrogates/mlp.py`, `configs/surrogate_v0.yaml`, `docs/SURROGATE_V0.md` | done; scored on test points in `docs/SURROGATE_REPORT.md` |
+| Sobolev V1, cosine-gradient V2, distribution-matching V3: implemented, tuned, frozen | `docs/SURROGATE_V1_V3.md`, `configs/surrogate_v{1,2,3}.yaml` | done; scored on test points in `docs/SURROGATE_REPORT.md`. V3 definition is a proposal needing group agreement (D41). No explainer or fid+/fid- run on any surrogate yet |
 | Final V0 to V3 surrogate report and saved per-point models for interpretability work | `docs/SURROGATE_REPORT.md`, `docs/SURROGATE_MODELS.md`, `artifacts/surrogates/` (git-ignored, 326 MB) | done: all four variants scored on test points, 3 ResNet seeds; models saved for seed 0 (4 datasets x 86-100 points x V0-V3). V1/V2/V3 tied and beat V0 by +0.015 gcos (+0.047 on Covertype); V3's MMD term gives no benefit |
+| Target models and linear reference report | `docs/TARGET_MODELS_REPORT.md` | done (accuracy per seed, logistic-regression comparison, datasets) |
+| Local linearity check report | `docs/LOCAL_LINEARITY_REPORT.md` | done (3 ResNet seeds, 5 sigmas) |
 | EDA, TabM, MLP reference | | not done |
 
 Documentation to use when writing the report:
