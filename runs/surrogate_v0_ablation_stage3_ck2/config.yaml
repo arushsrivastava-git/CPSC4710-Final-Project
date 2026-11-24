@@ -1,0 +1,33 @@
+run_name: surrogate_v0_ablation_stage3_ck2
+targets:
+  breast_cancer: target_breast_cancer_resnet
+  spambase: target_spambase_resnet
+  magic: target_magic_resnet
+  covtype_binary: target_covtype_binary_resnet
+checkpoint_seed: 2
+points_from: val
+n_points: 20
+sigmas:
+- 0.5
+rng_seed: 200
+n_train: 4000
+n_val: 1000
+n_eval: 5000
+n_path: 50
+init_seeds: 1
+workers: 9
+default:
+  depth: 3
+  width: 64
+  activation: softplus
+  dropout: 0.0
+  weight_decay: 0.0001
+  lr: 0.003
+  max_epochs: 300
+extra:
+  stage2_winner:
+    depth: 4
+    width: 128
+    activation: silu
+    lr: 0.003
+    max_epochs: 600

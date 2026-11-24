@@ -160,3 +160,41 @@ Ran the same baseline pipeline and local-fit check on ResNet seeds 1 and 2 (`con
   linear 43.6 to 49.6), seed 0 only; (3) the ordering IG >= linear is unchanged with an opposite-class-mean removal
   baseline; (4) the randomization test passes only after removing the |x| factor (D31).
 - Full tables, figures and discussion: `report/BASELINE_REPORT.md`.
+
+### 2026-11-21 — V0 MLP surrogate tuning (docs/SURROGATE_V0.md)
+Three stages on validation points, rule fixed beforehand (`runs/surrogate_v0_ablation_stage{1,2}`, `stage3_ck{0,1,2}`;
+configs `configs/surrogate_ablation_*.yaml`). Frozen: depth 4, width 128, SiLU, lr 3e-3, 600 epochs (`configs/surrogate_v0.yaml`).
+- Stage 1 (one factor at a time): SiLU/GELU best, ReLU clearly worse, dropout always hurts, capacity matters up to width 128.
+- Stage 2 (grid): six configs within 0.002 gcos; the rule picked depth 4, width 128, SiLU (gcos 0.9749, R^2 0.989).
+- Stage 3 (20 fresh points x 4 datasets, ResNet seeds 0/1/2): winner beats default by +0.012 to +0.014 gcos on all three.
+- Not yet scored on the test points.
+
+### 2026-11-21 — V1/V2/V3 implemented; tuning stage 1 (docs/SURROGATE_V1_V3.md)
+Implemented the Sobolev (V1), cosine-gradient (V2) and Sobolev+MMD (V3) losses in `src/surrogates/mlp.py` (43 tests pass;
+V0 through the new trainer reproduces the old results to 1e-16). V3 definition is my choice and needs group agreement (D41).
+- `runs/surrogate_tune_stage1/` (80 validation points, 11 configs, 12,600 s wall): lambda sweep {0.01..100}.
+  V1 lambda 10: gcos 0.9928, R^2 0.9976 vs V0 0.9749 / 0.9890 (paired dgcos +0.018 [+0.012, +0.024]); V2 lambda 10: 0.9922 / 0.9971.
+  Linear baseline: gcos 0.717, R^2 0.740. lambda flat from 1 to 100. About half of the lambda >= 1 fits hit the 600-epoch cap.
+- Protocol was reduced afterwards for compute (D47). Stage 2 (`runs/surrogate_tune_stage2/`) is running: lr 1e-2 and 1200 epochs
+  for V1/V2, V3 mu in {0.1, 1, 10}.
+
+### 2026-11-21 — V1/V2/V3 tuning stage 2 (reduced protocol) and freeze
+`runs/surrogate_tune_stage2/` (40 validation points, 8 configs, 3,095 s): lr 1e-2 and 1200 epochs for V1/V2, V3 mu in {0.1, 1, 10}.
+All configs on a plateau (gcos 0.9919 to 0.9927, R^2 0.9966 to 0.9973; paired vs V0 about +0.018 gcos). V3 shows no benefit over V1.
+Frozen by the pre-registered rule: `configs/surrogate_v{1,2,3}.yaml` (D52). Final test-point scoring launched next
+(`configs/surrogates_final_ck{0,1,2}.yaml`).
+
+
+### 2026-11-22/23 — Final scoring of V0 to V3 on the test points; report and saved models
+Runs `runs/surrogates_final_ck{0,1,2}/` (frozen `configs/surrogate_v{0,1,2,3}.yaml`; 386 + 120 + 120 tasks, 1,930 + 600 + 600 rows including the
+linear baseline). Wall time 19 h, 1 h and 9 h: the machine was under heavy other load (load average up to 124, D56), so per-fit times are not cost.
+Nothing failed; fits are deterministic. Models for ResNet seed 0 saved to `artifacts/surrogates/` (1,544 files, 326 MB).
+- Headline (seed 0, test points, macro over datasets): linear R^2 0.763 / gcos 0.750; V0 0.992 / 0.980; V1 0.998 / 0.994; V2 0.998 / 0.994; V3 0.998 / 0.994.
+- V1 minus V0: +0.0151 gcos [+0.0133, +0.0170] over 626 paired fits, 100% win rate; by dataset +0.0004, +0.0008, +0.0106 (MAGIC), +0.0471 (Covertype).
+- V1, V2, V3 tied (|d gcos| <= 0.002). V3's MMD term: -0.0001 gcos vs V1, null result confirmed on test points (D53).
+- All MLP variants pass the R^2/gcos gate on 100% of points; the linear baseline on 47% (MAGIC 1%, Covertype 0%). Worst points are all Covertype.
+- Fidelity away from the cloud is lower (path gcos 0.89 to 0.93, 2x-wide 0.92 to 0.95 macro; Covertype V1 0.77 / 0.85).
+- Same ranking on ResNet seeds 0, 1, 2.
+- Also this session: one-fit benchmark of the Apple GPU (no speedup, D59); clean single-worker timing run (D56); `scripts/analyze_surrogates.py` first run
+  (legend overlap in fig 4 fixed; `--timing_run` option added).
+- Written: `docs/SURROGATE_REPORT.md`, `docs/SURROGATE_MODELS.md`, `report/tables/surrogate_*.md`, `report/figures/surrogate_fig{1..6}_*.png`.

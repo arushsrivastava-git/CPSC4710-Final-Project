@@ -1,0 +1,32 @@
+# V0 MLP surrogate, stage 1: one-factor-at-a-time ablation around the default.
+# Points come from the VALIDATION split so the test points stay untouched until the final check.
+# Selection rule (fixed before looking at results): docs/SURROGATE_V0.md section 2.
+run_name: surrogate_v0_ablation_stage1
+
+targets:                       # target ResNet (seed-0 checkpoint) per dataset
+  breast_cancer: target_breast_cancer_resnet
+  spambase: target_spambase_resnet
+  magic: target_magic_resnet
+  covtype_binary: target_covtype_binary_resnet
+
+checkpoint_seed: 0
+points_from: val
+n_points: 20                   # validation points per dataset
+sigmas: [0.5]                  # neighborhood scale (standardized units)
+rng_seed: 100                  # different from the baselines' rng_seed (0)
+n_train: 4000                  # neighborhood samples used to fit the surrogate
+n_val: 1000                    # further samples used only for early stopping (train+val = 5000 = LIME budget)
+n_eval: 5000                   # independent held-out samples used for fidelity
+n_path: 50                     # points on the path x'=0 -> x0 for path fidelity
+init_seeds: 1
+workers: 9
+
+default: {depth: 3, width: 64, activation: softplus, dropout: 0.0, weight_decay: 1.0e-4, lr: 3.0e-3}
+ofat:
+  depth: [1, 2, 3, 4, 5]
+  width: [16, 32, 64, 128, 256]
+  activation: [softplus, gelu, tanh, silu, relu]
+  dropout: [0.0, 0.05, 0.1, 0.2]
+  weight_decay: [0.0, 1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1]
+  lr: [1.0e-3, 3.0e-3, 1.0e-2]
+  max_epochs: [100, 300, 600]

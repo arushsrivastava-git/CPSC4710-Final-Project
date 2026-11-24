@@ -7,3 +7,6 @@ __pycache__/
 # raw datasets are re-obtainable (see docs/DATA.md); never commit them
 data/*
 !data/.gitkeep
+
+# saved per-point surrogates (large; share via drive/zip, regenerate with scripts/run_surrogate_ablation.py)
+artifacts/

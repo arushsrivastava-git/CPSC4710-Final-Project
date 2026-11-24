@@ -1,0 +1,27 @@
+# CLEAN TIMING of the frozen V0-V3: 2 test points per dataset, ONE worker (no other load from this project), models not saved. Only train_seconds is used.
+# Frozen configs: configs/surrogate_v{0,1,2,3}.yaml. Same 100 test points per dataset as the baselines (rng_seed 0; Breast Cancer has 86).
+run_name: surrogates_timing_clean
+targets:
+  breast_cancer: target_breast_cancer_resnet
+  spambase: target_spambase_resnet
+  magic: target_magic_resnet
+  covtype_binary: target_covtype_binary_resnet
+checkpoint_seed: 0
+points_from: test
+n_points: 2
+sigmas: [0.5]
+rng_seed: 0
+n_train: 4000
+n_val: 1000
+n_eval: 5000
+n_path: 50
+init_seeds: 1
+workers: 1
+wide_factor: 2.0
+n_wide: 2000
+linear_baseline: true
+configs_from_files:
+  v0: configs/surrogate_v0.yaml
+  v1: configs/surrogate_v1.yaml
+  v2: configs/surrogate_v2.yaml
+  v3: configs/surrogate_v3.yaml

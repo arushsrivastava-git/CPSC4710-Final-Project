@@ -1,0 +1,19 @@
+# FROZEN V1 (Sobolev) surrogate hyperparameters (selection rule: docs/SURROGATE_V1_V3.md section 2, reduced protocol 3.0).
+# Same architecture as the frozen V0 (configs/surrogate_v0.yaml); only the loss differs. Do not edit after looking at test results.
+surrogate:
+  variant: v1
+  depth: 4
+  width: 128
+  activation: silu
+  dropout: 0.0
+  weight_decay: 1.0e-4
+  lr: 3.0e-3
+  batch_size: 256
+  max_epochs: 1200
+  patience: 30
+  lr_patience: 10
+  lr_factor: 0.5
+  lam: 10.0
+  mu: 0.0
+tuned_at: {sigma: 0.5, n_train: 4000, n_val: 1000, n_eval: 5000}
+selected_from: runs/surrogate_tune_stage2 (v1_ep=1200)

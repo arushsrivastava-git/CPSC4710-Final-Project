@@ -1,0 +1,18 @@
+# FROZEN V0 surrogate hyperparameters (selected by the rule in docs/SURROGATE_V0.md section 2).
+# Stage 1 (one factor at a time) -> stage 2 (grid) -> stage 3 (fresh points, ResNet seeds 0/1/2).
+# Do not edit after looking at test-point results.
+surrogate:
+  variant: v0
+  depth: 4
+  width: 128
+  activation: silu
+  dropout: 0.0
+  weight_decay: 1.0e-4
+  lr: 3.0e-3
+  batch_size: 256
+  max_epochs: 600
+  patience: 30
+  lr_patience: 10
+  lr_factor: 0.5
+# Neighborhood / budget it was tuned under (sigma is NOT a surrogate hyperparameter; re-check at other sigmas).
+tuned_at: {sigma: 0.5, n_train: 4000, n_val: 1000, n_eval: 5000}
