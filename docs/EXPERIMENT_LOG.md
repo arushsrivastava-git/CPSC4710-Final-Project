@@ -203,3 +203,39 @@ Nothing failed; fits are deterministic. Models for ResNet seed 0 saved to `artif
 `docs/TARGET_MODELS_REPORT.md` (datasets, ResNet training, per-seed accuracy and AUC, logistic-regression reference) and
 `docs/LOCAL_LINEARITY_REPORT.md` (linear surrogate vs ResNet, 5 sigmas, 3 seeds). No new runs: both are written from `runs/target_*`,
 `runs/reference_logreg/` and `runs/local_linearity_check*/`. README status rows for V0 and V1 to V3 updated (they still said "not scored" / "in progress").
+
+### 2026-11-27 — Downstream explainers & evaluation on saved V0–V3 surrogates (`runs/surrogate_explainers/`)
+Runs: `scripts/run_surrogate_explainers.py --config configs/surrogate_explainers.yaml` (config hash `8df5fc2b`, 10.6 s total) and
+`scripts/analyze_surrogate_explainers.py --config configs/surrogate_explainers.yaml`.
+Evaluated `ig`, `smoothgrad`, `smoothgrad_x_input`, and `grad_x_input` on all 1,544 saved surrogates (`artifacts/surrogates/`, seed-0 ResNet,
+`sigma = 0.5`, same 86/100 test points as `runs/baselines/`). Shared metric helpers added in `src/metrics/explanation_metrics.py` (46 tests pass).
+- **V1 IG vs LIME-linear (`sigma = 0.5`):** on MAGIC, `V1 IG` beats LIME-linear on `fid-` (`0.54` vs `0.94`, `p = 0.0156`, Holm `p = 0.188`), cuts
+  mask infidelity 4x (`11.98` vs `49.56`, 86% win rate, Holm `p = 2.19e-14`), raises input-free Spearman vs Direct IG (`0.58 -> 0.91`) and top-5
+  sign agreement (`0.54 -> 0.99`). On Covertype, `fid-` (`0.90` vs `1.00`) and infidelity (`10.74` vs `10.13`) are within noise, while input-free
+  Spearman rises `0.42 -> 0.75` and sign agreement `0.79 -> 0.95`. On Breast Cancer, `V1 IG` beats LIME-linear on both `fid+` (`+0.082`, Holm
+  `p = 0.022`) and `fid-` (`-0.042`, Holm `p = 0.012`).
+- **V1 vs V0:** `V1 IG` improves input-free rank alignment vs Direct IG on MAGIC (`0.91` vs `0.84`) and Covertype (`0.75` vs `0.68`) and cuts
+  MAGIC `fid-` (`0.54` vs `0.72`, uncorrected `p = 0.0445`). V1, V2, and V3 are tied on downstream explanation metrics.
+- **Surrogate vs Direct:** `V1 SG×in` matches `Direct SG×in` (`0.99–1.00` input-free Spearman). `V1 IG` matches `Direct IG` on `fid+/fid-`
+  (`0.54` vs `0.54` on MAGIC `fid-`) without surpassing it, and trails `Direct IG` on Covertype infidelity (`10.74` vs `6.99`, Holm `p = 2.04e-09`)
+  due to path extrapolation (`path_gcos = 0.77`, `mean |Δ total effect| = 1.83` logits). Still, `V1 IG` beats `V1 SG×in` on Covertype infidelity,
+  rank agreement, and sign agreement (`p <= 1.4e-05`).
+- **Correlated features (RQ5):** `V1 IG` keeps within-pair ranking flips vs Direct IG at `2.9–3.0%` across Breast Cancer (22 pairs), Spambase, and
+  MAGIC (`fConc/fConc1`), vs `8.5–20%` for LIME-linear and `9.7–17%` for `SG×in`.
+- Written: `docs/SURROGATE_EXPLAINERS_REPORT.md`, `report/FINAL_REPORT.md`, `report/tables/surrogate_exp_*`, `report/figures/surrogate_exp_fig*`.
+
+### 2026-11-27 — Option 1 additions: EDA, Covertype IG-path fix, and clean idle timing
+- **EDA (`scripts/run_eda.py`):** Computed split balance, raw/preprocessed skewness, and correlation matrices (`docs/EDA_REPORT.md`,
+  `report/tables/eda_*.md`, `report/figures/eda_fig*.png`). Validates Spambase `log1p` (D8): median `|skew|` drops `8.21 -> 4.35`,
+  and logistic regression test accuracy rises `92.76% -> 95.08%` (`AUC 0.9646 -> 0.9784`). Found 24 correlated pairs (`|r| >= 0.90`:
+  22 Breast Cancer, 1 Spambase, 1 MAGIC, 0 Covertype).
+- **Covertype IG-path diagnosis & fix (`scripts/test_covertype_path_fix.py`):** On all 100 Covertype points, distance `||x0||` from
+  `x'=0` correlates with `path_gcos` (`rho = -0.440`, `p = 4.55e-06`) and infidelity penalty (`rho = +0.446`, `p = 3.32e-06`). Using
+  an in-ball baseline `x'_ball` erases the `V1 IG` vs `Direct IG` infidelity gap (`2.07` vs `2.06`, `p = 0.77`, raw Spearman `0.940`).
+  Retraining `V1` on 20 Covertype points with the same 4,000-sample budget split 80/20 (3,200 cloud + 800 noisy IG-path) lifts `path_gcos`
+  `0.657 -> 0.851`, cuts `|Δ total effect|` `2.48 -> 0.29`, closes the `x'=0` infidelity gap (`14.83 -> 9.24` vs `Direct IG 9.45`), and lifts
+  input-free Spearman `0.729 -> 0.906` (`docs/COVERTYPE_PATH_DIAGNOSIS.md`, `report/figures/covertype_path_fix.png`).
+- **Clean timing (`configs/surrogates_timing_clean.yaml`, 2478s):** Re-ran single-worker timing on an idle machine (load ~2.0) and
+  regenerated `report/tables/surrogate_cost.md` and `report/figures/surrogate_fig6_cost.png`. Median fit time (1 thread): V0 `3.12 s`
+  (`0.010 s/epoch`), V1 `17.05 s` (`5.5x` V0; `0.020 s/epoch` on P-cores), V2 `12.77 s`, V3 `37.47 s` (`0.062-0.065 s/epoch` on P-cores).
+  Three background fits still experienced ~10x–30x macOS E-core scheduling slowdowns, inflating mean `train_seconds` (`V1` mean `119.3 s`).

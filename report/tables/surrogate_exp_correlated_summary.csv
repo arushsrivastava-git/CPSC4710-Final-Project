@@ -1,0 +1,4 @@
+dataset,n pairs,mean order disagree vs IG (Direct SG×in),mean order disagree vs IG (LIME-linear σ=0.5),mean order disagree vs IG (V0 IG),mean order disagree vs IG (V0 SG×in),mean order disagree vs IG (V1 IG),mean order disagree vs IG (V1 SG×in)
+Breast Cancer,22,0.09672304439746301,0.08456659619450317,0.040697674418604654,0.09460887949260043,0.02906976744186047,0.09725158562367865
+Spambase,1,0.1,0.1,0.05,0.1,0.03,0.1
+MAGIC,1,0.17,0.2,0.03,0.17,0.03,0.17

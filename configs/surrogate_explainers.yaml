@@ -1,0 +1,31 @@
+# Run explainers (IG, SmoothGrad, SmoothGrad x input, Gradient x input) on the saved V0-V3 surrogates
+# and evaluate faithfulness against the target Tabular ResNet on the exact same test points as baselines.
+run_name: surrogate_explainers
+baselines_run: baselines
+surrogate_fidelity_run: surrogates_final_ck0
+surrogates_root: artifacts/surrogates
+
+targets:
+  breast_cancer: target_breast_cancer_resnet
+  spambase: target_spambase_resnet
+  magic: target_magic_resnet
+  covtype_binary: target_covtype_binary_resnet
+
+checkpoint_seed: 0
+sigma: 0.5
+variants: [v0, v1, v2, v3]
+explainers: [ig, smoothgrad, smoothgrad_x_input, grad_x_input]
+
+# Explainer hyperparameters (identical to configs/baselines.yaml)
+ig_steps: 100
+smoothgrad_n: 100
+smoothgrad_sigma: 0.25
+
+# Analysis parameters (identical to configs/baseline_analysis.yaml)
+rng_seed: 0
+topk: [3, 5]
+infidelity_masks: 256
+sens_points: 30
+sens_sigma: 0.1
+sens_draws: 10
+corr_threshold: 0.9

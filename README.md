@@ -21,6 +21,7 @@ Lucas Papamitsakis (Yale University)
 10. [Risks and Mitigations](#10-risks-and-mitigations)
 11. [Open Decisions](#11-open-decisions)
 12. [References](#12-references)
+13. [Implementation status and documentation](#implementation-status-and-documentation)
 
 ---
 
@@ -317,28 +318,29 @@ This is too large to run fully crossed. Plan: run the **full pipeline on the pri
 
 ## 8. Repository Layout
 
-Proposed structure (create as work proceeds):
+Current repository layout:
 
 ```
 .
 ├── README.md
-├── CPSC_4710_Project_Proposal.pdf
-├── pyproject.toml / requirements.txt
-├── configs/                  # YAML configs: data, target model, surrogate, explainer, eval
-├── data/                     # raw + processed (git-ignored; download script provided)
+├── requirements.txt
+├── configs/                  # YAML configs: targets, baselines, surrogates, explainers
+├── data/                     # raw datasets (git-ignored; sources & checksums in docs/DATA.md)
+├── artifacts/                # saved per-point V0–V3 surrogate checkpoints (git-ignored)
+├── docs/                     # design decisions, experiment log, and stage reports
+├── runs/                     # per-run configs, env snapshots, metrics, target checkpoints
 ├── src/
-│   ├── data/                 # loading, splitting, scaling, EDA helpers
-│   ├── models/               # target models (TabResNet, TabM, MLP), surrogate MLP
-│   ├── neighborhoods.py      # sampling around x0
-│   ├── surrogates/           # linear (LIME-style) and nonlinear training (V0–V3)
-│   ├── explainers/           # IG, SmoothGrad, wrappers for the baselines
-│   ├── metrics/              # fidelity, fid+/fid−, infidelity, sensitivity, agreement
-│   └── utils/                # seeding, logging, io
-├── scripts/                  # train_target.py, run_surrogate.py, evaluate.py, make_figures.py
-├── notebooks/                # EDA and result exploration
-├── tests/                    # unit tests (see plan)
-├── results/                  # metrics tables, figures (git-ignored or LFS)
-└── report/                   # final write-up
+│   ├── data/                 # loading, splitting, scaling
+│   ├── models/               # Tabular ResNet target
+│   ├── training/             # target training loop
+│   ├── neighborhoods.py      # Gaussian sampling + batched teacher signals
+│   ├── surrogates/           # linear (LIME-style), MLP (V0–V3), and store loader
+│   ├── explainers/           # IG, SmoothGrad, gradient × input
+│   ├── metrics/              # fid+/fid−, infidelity, agreement, bootstrap/Holm stats
+│   └── utils/                # seeding, config hashing, run-record I/O
+├── scripts/                  # train_target, local_linearity_check, baselines, surrogate runners & analysis
+├── tests/                    # unit tests (pytest)
+└── report/                   # baseline report, final report, generated tables & figures
 ```
 
 ---
@@ -481,12 +483,12 @@ These were left open in the proposal and need a group decision early:
 
 ## Implementation status and documentation
 
-Work completed so far (plan steps 1 to 5, 7, 8 partially, 9, 10):
+Work completed so far (plan steps 1 to 5, 7, 8 partially, 9 to 29, 31 to 35 partially):
 
 | Area | Where | Status |
 |---|---|---|
 | Environment, requirements, seeding, config hashing, run records | `requirements.txt`, `src/utils/repro.py`, `docs/ENVIRONMENT.md` | done |
-| Data loading, stratified splits, train-only scaling | `src/data/datasets.py`, `docs/DATA.md` | done (both datasets) |
+| Data loading, stratified splits, train-only scaling | `src/data/datasets.py`, `docs/DATA.md` | done (all four datasets) |
 | Tabular ResNet target | `src/models/tab_resnet.py` | done |
 | Training + checkpoint storage | `src/training/train_target.py`, `scripts/train_target.py` | done |
 | Trained target, Breast Cancer | `runs/target_breast_cancer_resnet/` | done (3 seeds, test acc 94.2%, AUC 0.988) |
@@ -497,28 +499,41 @@ Work completed so far (plan steps 1 to 5, 7, 8 partially, 9, 10):
 | Hyperparameter search | | **skipped** (fixed architecture, see D9) |
 | Complexity check (local linear surrogate vs ResNet) | `scripts/local_linearity_check.py`, `runs/local_linearity_check/` | done: linear fits MAGIC and Covertype poorly (R^2 about 0.6), Breast Cancer and Spambase well (D20) |
 | Neighborhood sampler, teacher signals, linear surrogate | `src/neighborhoods.py`, `src/surrogates/linear.py` | done, tested |
-| IG, SmoothGrad, gradient x input, fid+/fid- metrics | `src/explainers/gradient.py`, `src/metrics/faithfulness.py` | done, tested (IG completeness verified) |
+| IG, SmoothGrad, gradient x input, fid+/fid-, infidelity/agreement metrics | `src/explainers/gradient.py`, `src/metrics/faithfulness.py`, `src/metrics/explanation_metrics.py` | done, tested (IG completeness verified) |
 | Baselines scored on all four datasets (3 ResNet seeds) | `scripts/run_baselines.py`, `runs/baselines*/` | done. **Corrected:** the linear surrogate fits MAGIC and Covertype poorly (replicated), but its fid+/fid- gap to IG is small and not stable across seeds; rank agreement with IG drops (see report) |
 | Baseline report (all proposal metrics and visualizations, plus extras) | `report/BASELINE_REPORT.md`, `report/figures/`, `report/tables/`, built by `scripts/analyze_baselines.py` and `scripts/build_report.py` | done |
 | Nonlinear surrogate V0 (output distillation), tuned | `src/surrogates/mlp.py`, `configs/surrogate_v0.yaml`, `docs/SURROGATE_V0.md` | done; scored on test points in `docs/SURROGATE_REPORT.md` |
-| Sobolev V1, cosine-gradient V2, distribution-matching V3: implemented, tuned, frozen | `docs/SURROGATE_V1_V3.md`, `configs/surrogate_v{1,2,3}.yaml` | done; scored on test points in `docs/SURROGATE_REPORT.md`. V3 definition is a proposal needing group agreement (D41). No explainer or fid+/fid- run on any surrogate yet |
-| Final V0 to V3 surrogate report and saved per-point models for interpretability work | `docs/SURROGATE_REPORT.md`, `docs/SURROGATE_MODELS.md`, `artifacts/surrogates/` (git-ignored, 326 MB) | done: all four variants scored on test points, 3 ResNet seeds; models saved for seed 0 (4 datasets x 86-100 points x V0-V3). V1/V2/V3 tied and beat V0 by +0.015 gcos (+0.047 on Covertype); V3's MMD term gives no benefit |
+| Sobolev V1, cosine-gradient V2, distribution-matching V3: implemented, tuned, frozen | `docs/SURROGATE_V1_V3.md`, `configs/surrogate_v{1,2,3}.yaml` | done; scored on test points in `docs/SURROGATE_REPORT.md`. V3 definition is a proposal needing group agreement (D41) |
+| Final V0 to V3 surrogate fidelity report and saved per-point models | `docs/SURROGATE_REPORT.md`, `docs/SURROGATE_MODELS.md`, `artifacts/surrogates/` (git-ignored, 326 MB) | done: all four variants scored on test points, 3 ResNet seeds; models saved for seed 0 (4 datasets x 86-100 points x V0-V3). V1/V2/V3 tied and beat V0 by +0.015 gcos (+0.047 on Covertype); V3's MMD term gives no benefit |
+| Surrogate explainers (IG, SmoothGrad, SG×input, Grad×input on V0–V3) | `scripts/run_surrogate_explainers.py`, `configs/surrogate_explainers.yaml`, `runs/surrogate_explainers/` | done (seed 0, sigma 0.5, all 1,544 saved surrogates scored against target ResNet) |
+| Surrogate explainer analysis & report (fid+/fid-, infidelity, sensitivity, RQ5, path-fidelity link) | `scripts/analyze_surrogate_explainers.py`, `docs/SURROGATE_EXPLAINERS_REPORT.md`, `report/tables/surrogate_exp_*`, `report/figures/surrogate_exp_fig*` | done: `V1 IG` cuts MAGIC infidelity 4x vs LIME-linear (11.98 vs 49.56), raises input-free rank agreement (0.58 -> 0.91 MAGIC, 0.42 -> 0.75 Covertype), improves MAGIC fid- over V0 (0.54 vs 0.72) and LIME-linear (0.94), and preserves correlated-pair ordering (~3% flips vs 8.5–20%); matches rather than beats Direct IG |
+| Exploratory Data Analysis (EDA, step 6) | `scripts/run_eda.py`, `docs/EDA_REPORT.md`, `report/tables/eda_*`, `report/figures/eda_fig*` | done: validates Spambase `log1p` (D8: halves skew, +2.3% LR acc), split balance, and 24 correlated feature pairs (`\|r\| >= 0.90`) |
+| Covertype IG-path diagnosis & path-augmented fix | `scripts/test_covertype_path_fix.py`, `docs/COVERTYPE_PATH_DIAGNOSIS.md`, `report/tables/covertype_path_*`, `report/figures/covertype_path_fix.png` | done: staying in the `sigma*sqrt(d)` ball erases the V1 vs Direct IG gap (2.07 vs 2.06); splitting 20% of the 4k budget along the IG path cuts `\|Δ total effect\|` 2.48 -> 0.29 and closes the `x'=0` infidelity gap (14.83 -> 9.24 vs 9.45) |
+| Clean idle-machine cost timing | `configs/surrogates_timing_clean.yaml`, `runs/surrogates_timing_clean/`, `report/tables/surrogate_cost.md` | done (median s/fit: V0 3.12 s, V1 17.05 s [5.5x], V2 12.77 s, V3 37.47 s; macOS E-core scheduling spikes still inflate means on some fits) |
 | Target models and linear reference report | `docs/TARGET_MODELS_REPORT.md` | done (accuracy per seed, logistic-regression comparison, datasets) |
 | Local linearity check report | `docs/LOCAL_LINEARITY_REPORT.md` | done (3 ResNet seeds, 5 sigmas) |
-| EDA, TabM, MLP reference | | not done |
+| Unified final synthesis report | `report/FINAL_REPORT.md` | done (answers RQ1–RQ6 and proposal success criteria across all stages) |
+| Remaining items | | Multi-seed (`seed_1`, `seed_2`) / larger-`n` surrogate explainers & `sigma`/size explanation ablations; optional TabM, plain MLP / ReLU reference, `lime` cross-check |
 
-Documentation to use when writing the report:
+Documentation to use when writing or reading the reports:
 
-- `docs/EXPERIMENT_LOG.md`: one row per run (auto-appended) plus hand-written notes.
-- `docs/DESIGN_DECISIONS.md`: every choice, its reason, and open items.
+- `report/FINAL_REPORT.md`: end-to-end synthesis answering RQ1–RQ6 and the proposal criteria.
+- `docs/SURROGATE_EXPLAINERS_REPORT.md`: downstream interpretability evaluation of V0–V3 surrogates vs baselines.
+- `docs/SURROGATE_REPORT.md`, `docs/SURROGATE_MODELS.md`: surrogate fidelity (V0–V3) and checkpoint guide.
+- `report/BASELINE_REPORT.md`: baseline explainers and sanity checks.
+- `docs/TARGET_MODELS_REPORT.md`, `docs/LOCAL_LINEARITY_REPORT.md`: target training, logistic reference, and local linearity checks.
+- `docs/EXPERIMENT_LOG.md`: one row per run plus hand-written notes.
+- `docs/DESIGN_DECISIONS.md`: every choice (D1–D62), its reason, and open items.
 - `docs/DATA.md`, `docs/ENVIRONMENT.md`: datasets, splits, software and hardware.
 - `runs/<run>/`: config, environment (versions, git commit, config hash), per-seed metrics and
   loss curves, checkpoints, and a paste-ready `summary.md`.
 
-Reproduce the target model and run the tests:
+Reproduce the target model, surrogate explainers, and tests:
 
 ```bash
 .venv/bin/python scripts/train_target.py --config configs/target_breast_cancer_resnet.yaml
+.venv/bin/python scripts/run_surrogate_explainers.py --config configs/surrogate_explainers.yaml
+.venv/bin/python scripts/analyze_surrogate_explainers.py --config configs/surrogate_explainers.yaml
 .venv/bin/python -m pytest
 ```
 

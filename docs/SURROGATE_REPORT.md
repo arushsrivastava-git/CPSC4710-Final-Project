@@ -1,8 +1,7 @@
 # V0 to V3 surrogate report (non-interpretability results)
 
 Scope: how well each per-point MLP surrogate reproduces the target Tabular ResNet's positive-class logit and its input gradient, how robust
-that is, and what it costs. **No explanation-quality (fid+/fid-, IG, SmoothGrad) results are in this report**; those are the partners'
-interpretability experiments, run on the saved models described in `docs/SURROGATE_MODELS.md`.
+that is, and what it costs. **Downstream explainability (`fid⁺`/`fid⁻`, IG, SmoothGrad, infidelity, sensitivity, agreement, correlated features, and path-fidelity link) has since been completed and is reported in [`docs/SURROGATE_EXPLAINERS_REPORT.md`](SURROGATE_EXPLAINERS_REPORT.md).**
 
 Everything here is computed on **test points never used for tuning**, with hyperparameters frozen beforehand
 (`configs/surrogate_v{0,1,2,3}.yaml`; tuning history in `docs/SURROGATE_V0.md` and `docs/SURROGATE_V1_V3.md`).

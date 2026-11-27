@@ -1,0 +1,289 @@
+dataset,variant,fidelity_metric,explanation_metric,spearman_rho,p
+Breast Cancer,V0,path_gcos,input_free_vs_ig,0.9601373742846816,2.854623283476373e-48
+Breast Cancer,V0,path_gcos,spearman_vs_ig,0.9364421531740544,5.670437289484769e-40
+Breast Cancer,V0,path_gcos,fid_minus_gap_vs_target,-0.1946978631067503,0.07243637391977018
+Breast Cancer,V0,path_gcos,infidelity_gap_vs_target,0.700457568753243,6.067972416165476e-14
+Breast Cancer,V0,path_gcos,fid_minus_ig_minus_sg,0.08682485022878438,0.4266710705718422
+Breast Cancer,V0,path_gcos,infidelity_ig_minus_sg,0.027595641303835086,0.800875109089158
+Breast Cancer,V0,gcos,input_free_vs_ig,0.27943465876134405,0.009172025540324383
+Breast Cancer,V0,gcos,spearman_vs_ig,0.33146941570365174,0.0018234279725252702
+Breast Cancer,V0,gcos,fid_minus_gap_vs_target,0.20658521628378698,0.056339591332882855
+Breast Cancer,V0,gcos,infidelity_gap_vs_target,0.15907354120477382,0.143485506475578
+Breast Cancer,V0,gcos,fid_minus_ig_minus_sg,0.25902165196471527,0.016032648911801787
+Breast Cancer,V0,gcos,infidelity_ig_minus_sg,0.45452143969055137,1.102120167360412e-05
+Breast Cancer,V0,path_r2,input_free_vs_ig,0.7879119543897033,2.244991015217891e-19
+Breast Cancer,V0,path_r2,spearman_vs_ig,0.7567302741857013,3.541496977337479e-17
+Breast Cancer,V0,path_r2,fid_minus_gap_vs_target,-0.1780744374734657,0.10092850659281861
+Breast Cancer,V0,path_r2,infidelity_gap_vs_target,0.7669512712863814,7.353047606077422e-18
+Breast Cancer,V0,path_r2,fid_minus_ig_minus_sg,0.07327704136987594,0.5025379702321444
+Breast Cancer,V0,path_r2,infidelity_ig_minus_sg,-0.2687956979102788,0.012332968330781376
+Breast Cancer,V1,path_gcos,input_free_vs_ig,0.9486628141529837,9.288042326106866e-44
+Breast Cancer,V1,path_gcos,spearman_vs_ig,0.9344104479388572,2.0386268399191437e-39
+Breast Cancer,V1,path_gcos,fid_minus_gap_vs_target,-0.22528645430385777,0.03702027323632834
+Breast Cancer,V1,path_gcos,infidelity_gap_vs_target,0.811972262842587,2.4326504899582013e-21
+Breast Cancer,V1,path_gcos,fid_minus_ig_minus_sg,0.18567856974385583,0.0869641652343266
+Breast Cancer,V1,path_gcos,infidelity_ig_minus_sg,-0.08497570640124534,0.43662237883290245
+Breast Cancer,V1,gcos,input_free_vs_ig,0.0032557614038435756,0.9762656768501048
+Breast Cancer,V1,gcos,spearman_vs_ig,0.07941433420321328,0.4673296813550936
+Breast Cancer,V1,gcos,fid_minus_gap_vs_target,0.3076184645885108,0.003961570330258719
+Breast Cancer,V1,gcos,infidelity_gap_vs_target,0.004688900419831123,0.9658234891379599
+Breast Cancer,V1,gcos,fid_minus_ig_minus_sg,0.21400066040850985,0.047871758912674874
+Breast Cancer,V1,gcos,infidelity_ig_minus_sg,0.3067974904476626,0.004064366053811234
+Breast Cancer,V1,path_r2,input_free_vs_ig,0.8404677286600368,4.555496063435265e-24
+Breast Cancer,V1,path_r2,spearman_vs_ig,0.8398610099941732,5.273072288799417e-24
+Breast Cancer,V1,path_r2,fid_minus_gap_vs_target,-0.23383613523416308,0.030241497420357654
+Breast Cancer,V1,path_r2,infidelity_gap_vs_target,0.833897825369121,2.151437647930244e-23
+Breast Cancer,V1,path_r2,fid_minus_ig_minus_sg,0.12403415255436576,0.2551981843343688
+Breast Cancer,V1,path_r2,infidelity_ig_minus_sg,-0.19854710127836217,0.06686242743003029
+Breast Cancer,V2,path_gcos,input_free_vs_ig,0.9298781567429852,3.0717790987009635e-38
+Breast Cancer,V2,path_gcos,spearman_vs_ig,0.9308651966910357,1.7285873337477674e-38
+Breast Cancer,V2,path_gcos,fid_minus_gap_vs_target,-0.23335433001046635,0.03059348398798625
+Breast Cancer,V2,path_gcos,infidelity_gap_vs_target,0.76972498702769,4.733398814931038e-18
+Breast Cancer,V2,path_gcos,fid_minus_ig_minus_sg,0.1411481673663852,0.19487184179987926
+Breast Cancer,V2,path_gcos,infidelity_ig_minus_sg,-0.03761498183876598,0.7309633700758648
+Breast Cancer,V2,gcos,input_free_vs_ig,0.33183443066477486,0.0018010288921465013
+Breast Cancer,V2,gcos,spearman_vs_ig,0.3461568652140173,0.0010957732703092142
+Breast Cancer,V2,gcos,fid_minus_gap_vs_target,0.1807525361762784,0.09582297370658123
+Breast Cancer,V2,gcos,infidelity_gap_vs_target,0.19581112316618707,0.0707872065378857
+Breast Cancer,V2,gcos,fid_minus_ig_minus_sg,0.267135242228407,0.012903442651447987
+Breast Cancer,V2,gcos,infidelity_ig_minus_sg,0.236001698193311,0.0287013323855108
+Breast Cancer,V2,path_r2,input_free_vs_ig,0.792540999234682,9.849241831411266e-20
+Breast Cancer,V2,path_r2,spearman_vs_ig,0.8129229458281318,2.007695668631165e-21
+Breast Cancer,V2,path_r2,fid_minus_gap_vs_target,-0.22109191470932119,0.04078491772442297
+Breast Cancer,V2,path_r2,infidelity_gap_vs_target,0.8581819897164962,4.759530709725601e-26
+Breast Cancer,V2,path_r2,fid_minus_ig_minus_sg,0.14997877258361245,0.16810965236405137
+Breast Cancer,V2,path_r2,infidelity_ig_minus_sg,-0.2751356196046983,0.010351735987137648
+Breast Cancer,V3,path_gcos,input_free_vs_ig,0.9328231155756928,5.385932736726945e-39
+Breast Cancer,V3,path_gcos,spearman_vs_ig,0.939875564593895,5.907699202996876e-41
+Breast Cancer,V3,path_gcos,fid_minus_gap_vs_target,-0.12266760753484926,0.2605119484590423
+Breast Cancer,V3,path_gcos,infidelity_gap_vs_target,0.8070663710552385,6.4414101508174276e-21
+Breast Cancer,V3,path_gcos,fid_minus_ig_minus_sg,0.19488655125241758,0.07215470021580402
+Breast Cancer,V3,path_gcos,infidelity_ig_minus_sg,-0.0829756120571725,0.4475323449773436
+Breast Cancer,V3,gcos,input_free_vs_ig,-0.20878422546542585,0.053709629214264025
+Breast Cancer,V3,gcos,spearman_vs_ig,-0.11977377932324768,0.2720112204763747
+Breast Cancer,V3,gcos,fid_minus_gap_vs_target,0.30772137232178387,0.003948849950356892
+Breast Cancer,V3,gcos,infidelity_gap_vs_target,-0.22581253832727957,0.03656930168651001
+Breast Cancer,V3,gcos,fid_minus_ig_minus_sg,0.1202603896410208,0.27005407561838135
+Breast Cancer,V3,gcos,infidelity_ig_minus_sg,0.48088117364026606,2.7802507644223213e-06
+Breast Cancer,V3,path_r2,input_free_vs_ig,0.8393463754188473,5.966823112339589e-24
+Breast Cancer,V3,path_r2,spearman_vs_ig,0.8504023472461913,3.7930701147939455e-25
+Breast Cancer,V3,path_r2,fid_minus_gap_vs_target,-0.13253047203234233,0.22382244054281095
+Breast Cancer,V3,path_r2,infidelity_gap_vs_target,0.8362186895608283,1.2530525022037545e-23
+Breast Cancer,V3,path_r2,fid_minus_ig_minus_sg,0.1053728949478749,0.3342542239872041
+Breast Cancer,V3,path_r2,infidelity_ig_minus_sg,-0.18501816123402046,0.08811267994991946
+Spambase,V0,path_gcos,input_free_vs_ig,0.9758803709999664,1.3932778689267047e-66
+Spambase,V0,path_gcos,spearman_vs_ig,0.9439845428938141,5.5304316285086985e-49
+Spambase,V0,path_gcos,fid_minus_gap_vs_target,-0.32858085808580856,0.0008448142947435479
+Spambase,V0,path_gcos,infidelity_gap_vs_target,0.4721032103210321,7.096296950220763e-07
+Spambase,V0,path_gcos,fid_minus_ig_minus_sg,0.09371737173717372,0.35370105240859306
+Spambase,V0,path_gcos,infidelity_ig_minus_sg,0.32028802880288026,0.0011595832181661245
+Spambase,V0,gcos,input_free_vs_ig,-0.3908225996791951,5.8148407146271605e-05
+Spambase,V0,gcos,spearman_vs_ig,-0.3589682046658132,0.0002448571523112785
+Spambase,V0,gcos,fid_minus_gap_vs_target,0.09209720972097209,0.36212048471481884
+Spambase,V0,gcos,infidelity_gap_vs_target,-0.006588658865886587,0.9481270818883774
+Spambase,V0,gcos,fid_minus_ig_minus_sg,0.30421842184218423,0.0020894105703745587
+Spambase,V0,gcos,infidelity_ig_minus_sg,0.19455145514551453,0.052424564732314424
+Spambase,V0,path_r2,input_free_vs_ig,0.6785419611012439,8.698795003962293e-15
+Spambase,V0,path_r2,spearman_vs_ig,0.6483799062091831,3.026985289182931e-13
+Spambase,V0,path_r2,fid_minus_gap_vs_target,-0.3067506750675067,0.0019083457636537677
+Spambase,V0,path_r2,infidelity_gap_vs_target,0.4837083708370837,3.430408958932042e-07
+Spambase,V0,path_r2,fid_minus_ig_minus_sg,-0.0664146414641464,0.5114884024511414
+Spambase,V0,path_r2,infidelity_ig_minus_sg,0.02695469546954695,0.7900802182960538
+Spambase,V1,path_gcos,input_free_vs_ig,0.9631923409740407,1.0169974482345306e-57
+Spambase,V1,path_gcos,spearman_vs_ig,0.9496380975691527,3.450958933311928e-51
+Spambase,V1,path_gcos,fid_minus_gap_vs_target,-0.17592559255925588,0.07997685541295511
+Spambase,V1,path_gcos,infidelity_gap_vs_target,0.3709330933093309,0.00014518529103822508
+Spambase,V1,path_gcos,fid_minus_ig_minus_sg,0.15477947794779476,0.12414226581810507
+Spambase,V1,path_gcos,infidelity_ig_minus_sg,0.24003600360036,0.016152064634412818
+Spambase,V1,gcos,input_free_vs_ig,-0.2188956208255865,0.028666386222351112
+Spambase,V1,gcos,spearman_vs_ig,-0.23684971307896316,0.017664177908564727
+Spambase,V1,gcos,fid_minus_gap_vs_target,0.16507650765076504,0.10073684861319163
+Spambase,V1,gcos,infidelity_gap_vs_target,-0.1012181218121812,0.31632821797757776
+Spambase,V1,gcos,fid_minus_ig_minus_sg,0.30925892589258924,0.0017431042346411766
+Spambase,V1,gcos,infidelity_ig_minus_sg,0.21938193819381938,0.028305423232795224
+Spambase,V1,path_r2,input_free_vs_ig,0.7887047581490394,1.993860094619953e-22
+Spambase,V1,path_r2,spearman_vs_ig,0.7717591783860823,5.5967865915626614e-21
+Spambase,V1,path_r2,fid_minus_gap_vs_target,-0.22895889588958895,0.021944308788468796
+Spambase,V1,path_r2,infidelity_gap_vs_target,0.4695829582958296,8.28068453831969e-07
+Spambase,V1,path_r2,fid_minus_ig_minus_sg,0.013441344134413441,0.8944073021846731
+Spambase,V1,path_r2,infidelity_ig_minus_sg,-0.005568556855685567,0.9561497117995672
+Spambase,V2,path_gcos,input_free_vs_ig,0.9729916301034851,3.322179573480264e-64
+Spambase,V2,path_gcos,spearman_vs_ig,0.9600195037495756,5.418644889278141e-56
+Spambase,V2,path_gcos,fid_minus_gap_vs_target,-0.11954395439543952,0.23615049050906858
+Spambase,V2,path_gcos,infidelity_gap_vs_target,0.5467026702670267,3.995006084022995e-09
+Spambase,V2,path_gcos,fid_minus_ig_minus_sg,0.1803300330033003,0.07259357091160418
+Spambase,V2,path_gcos,infidelity_ig_minus_sg,0.3109630963096309,0.0016383432967338447
+Spambase,V2,gcos,input_free_vs_ig,-0.029939958198431454,0.7674579110630806
+Spambase,V2,gcos,spearman_vs_ig,-0.09027963795085203,0.37171158391452636
+Spambase,V2,gcos,fid_minus_gap_vs_target,0.11887188718871886,0.23881427224189924
+Spambase,V2,gcos,infidelity_gap_vs_target,0.1329372937293729,0.18732967749501717
+Spambase,V2,gcos,fid_minus_ig_minus_sg,0.31498349834983497,0.0014134286346244292
+Spambase,V2,gcos,infidelity_ig_minus_sg,0.23716771677167714,0.017507967342043986
+Spambase,V2,path_r2,input_free_vs_ig,0.8573966261311085,5.002352859366452e-30
+Spambase,V2,path_r2,spearman_vs_ig,0.8379499081798597,1.6045094612524412e-27
+Spambase,V2,path_r2,fid_minus_gap_vs_target,-0.16150015001500145,0.10843799912135103
+Spambase,V2,path_r2,infidelity_gap_vs_target,0.5909030903090309,9.682188262005314e-11
+Spambase,V2,path_r2,fid_minus_ig_minus_sg,0.0854005400540054,0.3982150999687481
+Spambase,V2,path_r2,infidelity_ig_minus_sg,0.13944194419441944,0.16646312809510802
+Spambase,V3,path_gcos,input_free_vs_ig,0.9723520896668849,1.0299983968842983e-63
+Spambase,V3,path_gcos,spearman_vs_ig,0.9506362973146784,1.3254417364909466e-51
+Spambase,V3,path_gcos,fid_minus_gap_vs_target,-0.2009240924092409,0.04501964914811062
+Spambase,V3,path_gcos,infidelity_gap_vs_target,0.3753255325532553,0.00011921988786317878
+Spambase,V3,path_gcos,fid_minus_ig_minus_sg,0.12734473447344732,0.20673860730704424
+Spambase,V3,path_gcos,infidelity_ig_minus_sg,0.24822082208220822,0.012770619611940634
+Spambase,V3,gcos,input_free_vs_ig,-0.339894739683401,0.0005405337523475182
+Spambase,V3,gcos,spearman_vs_ig,-0.37003603107071337,0.00015109486241006266
+Spambase,V3,gcos,fid_minus_gap_vs_target,0.15284728472847284,0.12896604087957833
+Spambase,V3,gcos,infidelity_gap_vs_target,-0.17118511851185114,0.0885823732561493
+Spambase,V3,gcos,fid_minus_ig_minus_sg,0.20636063606360633,0.03940914619307422
+Spambase,V3,gcos,infidelity_ig_minus_sg,0.218025802580258,0.02932173340290394
+Spambase,V3,path_r2,input_free_vs_ig,0.7700307915941322,7.738435329479981e-21
+Spambase,V3,path_r2,spearman_vs_ig,0.7623649803122777,3.149840522041575e-20
+Spambase,V3,path_r2,fid_minus_gap_vs_target,-0.2145334533453345,0.032082199872202566
+Spambase,V3,path_r2,infidelity_gap_vs_target,0.4697869786978697,8.178233988026213e-07
+Spambase,V3,path_r2,fid_minus_ig_minus_sg,0.06148214821482148,0.543408393168513
+Spambase,V3,path_r2,infidelity_ig_minus_sg,-0.020306030603060306,0.841067664861941
+MAGIC,V0,path_gcos,input_free_vs_ig,0.5326678303245475,1.1668577494090433e-08
+MAGIC,V0,path_gcos,spearman_vs_ig,0.4954342410851919,1.6007839141838258e-07
+MAGIC,V0,path_gcos,fid_minus_gap_vs_target,-0.08661370074071985,0.39152263561062245
+MAGIC,V0,path_gcos,infidelity_gap_vs_target,-0.06259825982598259,0.5361010390504057
+MAGIC,V0,path_gcos,fid_minus_ig_minus_sg,-0.06856285628562855,0.49789422578780496
+MAGIC,V0,path_gcos,infidelity_ig_minus_sg,-0.27427542754275425,0.005754755127134106
+MAGIC,V0,gcos,input_free_vs_ig,-0.3211699284620176,0.0011216512607508035
+MAGIC,V0,gcos,spearman_vs_ig,-0.4016026817413674,3.4537270094044926e-05
+MAGIC,V0,gcos,fid_minus_gap_vs_target,0.08147712544391672,0.42031860171625385
+MAGIC,V0,gcos,infidelity_gap_vs_target,0.1088148814881488,0.28118022936220904
+MAGIC,V0,gcos,fid_minus_ig_minus_sg,0.1031143114311431,0.3073001930019931
+MAGIC,V0,gcos,infidelity_ig_minus_sg,0.6115331533153314,1.3959570072785478e-11
+MAGIC,V0,path_r2,input_free_vs_ig,0.34562686843499446,0.0004282888165125681
+MAGIC,V0,path_r2,spearman_vs_ig,0.4067737897859486,2.672741027255967e-05
+MAGIC,V0,path_r2,fid_minus_gap_vs_target,-0.007680860256901857,0.9395431810482529
+MAGIC,V0,path_r2,infidelity_gap_vs_target,0.03885988598859886,0.7010835081966883
+MAGIC,V0,path_r2,fid_minus_ig_minus_sg,-0.1763096309630963,0.0793100684552874
+MAGIC,V0,path_r2,infidelity_ig_minus_sg,-0.22043804380438042,0.027534802923342608
+MAGIC,V1,path_gcos,input_free_vs_ig,0.7719633392269982,5.385621331305401e-21
+MAGIC,V1,path_gcos,spearman_vs_ig,0.7742865223481461,3.466915642322083e-21
+MAGIC,V1,path_gcos,fid_minus_gap_vs_target,-0.14991478791789156,0.1365592929130951
+MAGIC,V1,path_gcos,infidelity_gap_vs_target,-0.28555655565556554,0.0039782171408024305
+MAGIC,V1,path_gcos,fid_minus_ig_minus_sg,-0.1554875487548755,0.12240967535173916
+MAGIC,V1,path_gcos,infidelity_ig_minus_sg,-0.3086588658865886,0.001781411466890722
+MAGIC,V1,gcos,input_free_vs_ig,-0.43253946542981586,6.983504696205337e-06
+MAGIC,V1,gcos,spearman_vs_ig,-0.47955011209308984,4.464762422761376e-07
+MAGIC,V1,gcos,fid_minus_gap_vs_target,-0.003051639375792952,0.9759611477437549
+MAGIC,V1,gcos,infidelity_gap_vs_target,0.07267926792679266,0.4723835709650162
+MAGIC,V1,gcos,fid_minus_ig_minus_sg,0.03799579957995799,0.7074250529224699
+MAGIC,V1,gcos,infidelity_ig_minus_sg,0.6478967896789679,3.1937456858541185e-13
+MAGIC,V1,path_r2,input_free_vs_ig,0.648228466897225,3.0783313770002923e-13
+MAGIC,V1,path_r2,spearman_vs_ig,0.7055347322311685,2.4903463919099635e-16
+MAGIC,V1,path_r2,fid_minus_gap_vs_target,-0.08693567922534567,0.3897577772226758
+MAGIC,V1,path_r2,infidelity_gap_vs_target,-0.30767476747674766,0.0018458873148527895
+MAGIC,V1,path_r2,fid_minus_ig_minus_sg,-0.17678967896789677,0.07848285191405513
+MAGIC,V1,path_r2,infidelity_ig_minus_sg,-0.3308490849084908,0.000773511858514087
+MAGIC,V2,path_gcos,input_free_vs_ig,0.7641629794096725,2.2770598765678557e-20
+MAGIC,V2,path_gcos,spearman_vs_ig,0.785594471957317,3.760867917218438e-22
+MAGIC,V2,path_gcos,fid_minus_gap_vs_target,-0.11389295881432708,0.25919904789816883
+MAGIC,V2,path_gcos,infidelity_gap_vs_target,-0.3030663066306631,0.002176812615839313
+MAGIC,V2,path_gcos,fid_minus_ig_minus_sg,-0.14846684668466847,0.14043158007229686
+MAGIC,V2,path_gcos,infidelity_ig_minus_sg,-0.28648064806480644,0.003857154087506073
+MAGIC,V2,gcos,input_free_vs_ig,-0.5053034629005672,8.241031991695676e-08
+MAGIC,V2,gcos,spearman_vs_ig,-0.5264996345280092,1.8406699423746057e-08
+MAGIC,V2,gcos,fid_minus_gap_vs_target,0.14000559016414824,0.16473946040927434
+MAGIC,V2,gcos,infidelity_gap_vs_target,0.18264626462646263,0.0689371445992142
+MAGIC,V2,gcos,fid_minus_ig_minus_sg,0.05766576657665766,0.5687576028668669
+MAGIC,V2,gcos,infidelity_ig_minus_sg,0.5736333633363335,4.42368726885716e-10
+MAGIC,V2,path_r2,input_free_vs_ig,0.6896334143948799,2.1166047977693203e-15
+MAGIC,V2,path_r2,spearman_vs_ig,0.7445784520416673,6.735003261053654e-19
+MAGIC,V2,path_r2,fid_minus_gap_vs_target,-0.013065342857907745,0.8973447647028355
+MAGIC,V2,path_r2,infidelity_gap_vs_target,-0.3479387938793879,0.0003894208431997087
+MAGIC,V2,path_r2,fid_minus_ig_minus_sg,-0.21664566456645662,0.030387599191640153
+MAGIC,V2,path_r2,infidelity_ig_minus_sg,-0.28656465646564655,0.0038463134675869553
+MAGIC,V3,path_gcos,input_free_vs_ig,0.7537460087386073,1.4351613034579797e-19
+MAGIC,V3,path_gcos,spearman_vs_ig,0.7478333985209323,3.919652104496637e-19
+MAGIC,V3,path_gcos,fid_minus_gap_vs_target,-0.15718000261275786,0.1183437919135182
+MAGIC,V3,path_gcos,infidelity_gap_vs_target,-0.1693249324932493,0.09215361924913586
+MAGIC,V3,path_gcos,fid_minus_ig_minus_sg,-0.16604860486048606,0.09871956238525008
+MAGIC,V3,path_gcos,infidelity_ig_minus_sg,-0.32506450645064505,0.0009672807396737084
+MAGIC,V3,gcos,input_free_vs_ig,-0.4667264101035755,9.849207392645799e-07
+MAGIC,V3,gcos,spearman_vs_ig,-0.5005217508120321,1.1397901895874476e-07
+MAGIC,V3,gcos,fid_minus_gap_vs_target,0.06074421056996295,0.5482664427762903
+MAGIC,V3,gcos,infidelity_gap_vs_target,0.11337533753375337,0.2613844136118047
+MAGIC,V3,gcos,fid_minus_ig_minus_sg,-0.012829282928292829,0.8991896637698096
+MAGIC,V3,gcos,infidelity_ig_minus_sg,0.6293789378937893,2.3258082874563295e-12
+MAGIC,V3,path_r2,input_free_vs_ig,0.671703458056784,2.0172480382103673e-14
+MAGIC,V3,path_r2,spearman_vs_ig,0.6738818921218717,1.5468438585379823e-14
+MAGIC,V3,path_r2,fid_minus_gap_vs_target,-0.05924153368073964,0.558223812452565
+MAGIC,V3,path_r2,infidelity_gap_vs_target,-0.1779057905790579,0.07658628636049217
+MAGIC,V3,path_r2,fid_minus_ig_minus_sg,-0.10588658865886587,0.2944063223535046
+MAGIC,V3,path_r2,infidelity_ig_minus_sg,-0.31815181518151814,0.0012563506260081525
+Covertype,V0,path_gcos,input_free_vs_ig,0.38860497795074167,6.458299188529104e-05
+Covertype,V0,path_gcos,spearman_vs_ig,0.24771514019587196,0.012960043280737328
+Covertype,V0,path_gcos,fid_minus_gap_vs_target,0.011221122112211218,0.9117718348098367
+Covertype,V0,path_gcos,infidelity_gap_vs_target,-0.05994599459945994,0.5535449910552324
+Covertype,V0,path_gcos,fid_minus_ig_minus_sg,-0.038427842784278424,0.7042517499766239
+Covertype,V0,path_gcos,infidelity_ig_minus_sg,-0.08472847284728471,0.4019516196599328
+Covertype,V0,gcos,input_free_vs_ig,-0.03487049672412752,0.7305261955330615
+Covertype,V0,gcos,spearman_vs_ig,0.04202347945724254,0.6780431738480638
+Covertype,V0,gcos,fid_minus_gap_vs_target,-0.02833483348334833,0.7795986257334725
+Covertype,V0,gcos,infidelity_gap_vs_target,0.23555955595559552,0.018310332325959168
+Covertype,V0,gcos,fid_minus_ig_minus_sg,0.18763876387638762,0.061561918133585664
+Covertype,V0,gcos,infidelity_ig_minus_sg,0.006552655265526551,0.9484101501213401
+Covertype,V0,path_r2,input_free_vs_ig,0.14373126601538833,0.15367753846220544
+Covertype,V0,path_r2,spearman_vs_ig,0.3309814400178389,0.0007695262037622325
+Covertype,V0,path_r2,fid_minus_gap_vs_target,-0.039843984398439836,0.6938861106028058
+Covertype,V0,path_r2,infidelity_gap_vs_target,-0.20306030603060307,0.04274069069682874
+Covertype,V0,path_r2,fid_minus_ig_minus_sg,-0.1984158415841584,0.047823355256712934
+Covertype,V0,path_r2,infidelity_ig_minus_sg,-0.20339633963396336,0.0423910987716317
+Covertype,V1,path_gcos,input_free_vs_ig,0.4627785807201458,1.2485356787826136e-06
+Covertype,V1,path_gcos,spearman_vs_ig,0.26179660916519476,0.00851067769031815
+Covertype,V1,path_gcos,fid_minus_gap_vs_target,0.06534653465346535,0.5183178305825464
+Covertype,V1,path_gcos,infidelity_gap_vs_target,-0.24766876687668762,0.01297753616107998
+Covertype,V1,path_gcos,fid_minus_ig_minus_sg,-0.029474947494749472,0.7709694889811561
+Covertype,V1,path_gcos,infidelity_ig_minus_sg,0.01153315331533153,0.9093287159291263
+Covertype,V1,gcos,input_free_vs_ig,-0.22766804736299764,0.02272295407351632
+Covertype,V1,gcos,spearman_vs_ig,-0.17794025814267656,0.07652830788285746
+Covertype,V1,gcos,fid_minus_gap_vs_target,-0.012289228922892288,0.9034123955241488
+Covertype,V1,gcos,infidelity_gap_vs_target,0.41185718571857177,2.0687540470807208e-05
+Covertype,V1,gcos,fid_minus_ig_minus_sg,0.20612061206120608,0.039643890753257756
+Covertype,V1,gcos,infidelity_ig_minus_sg,0.08723672367236723,0.38811198114514517
+Covertype,V1,path_r2,input_free_vs_ig,0.27604420632497595,0.005436417200386441
+Covertype,V1,path_r2,spearman_vs_ig,0.21685061395982871,0.0302272767972493
+Covertype,V1,path_r2,fid_minus_gap_vs_target,0.09695769576957695,0.3372312213487234
+Covertype,V1,path_r2,infidelity_gap_vs_target,-0.3699369936993699,0.00015176077811700014
+Covertype,V1,path_r2,fid_minus_ig_minus_sg,-0.009600960096009598,0.9244699577140807
+Covertype,V1,path_r2,infidelity_ig_minus_sg,-0.14489048904890486,0.15035173631330653
+Covertype,V2,path_gcos,input_free_vs_ig,0.40337341998996873,3.1649863818416714e-05
+Covertype,V2,path_gcos,spearman_vs_ig,0.23816985471567356,0.01702346928100853
+Covertype,V2,path_gcos,fid_minus_gap_vs_target,0.19125112511251124,0.056637163378293824
+Covertype,V2,path_gcos,infidelity_gap_vs_target,-0.2852565256525652,0.004018247472362449
+Covertype,V2,path_gcos,fid_minus_ig_minus_sg,0.08033603360336032,0.42687794257732825
+Covertype,V2,path_gcos,infidelity_ig_minus_sg,-0.12558055805580556,0.21314933565675354
+Covertype,V2,gcos,input_free_vs_ig,-0.24242261741841437,0.015094075557049516
+Covertype,V2,gcos,spearman_vs_ig,-0.16988364488886368,0.09106922074687562
+Covertype,V2,gcos,fid_minus_gap_vs_target,0.06466246624662465,0.52271598541088
+Covertype,V2,gcos,infidelity_gap_vs_target,0.3409900990099009,0.0005171953709564689
+Covertype,V2,gcos,fid_minus_ig_minus_sg,0.17826582658265824,0.07598240028795542
+Covertype,V2,gcos,infidelity_ig_minus_sg,0.09886588658865886,0.32776326354717067
+Covertype,V2,path_r2,input_free_vs_ig,0.16702532379936116,0.09672480342495438
+Covertype,V2,path_r2,spearman_vs_ig,0.1083065296505441,0.28344732518201066
+Covertype,V2,path_r2,fid_minus_gap_vs_target,0.02568256825682568,0.7997747901491454
+Covertype,V2,path_r2,infidelity_gap_vs_target,-0.2711311131113111,0.006361707906458212
+Covertype,V2,path_r2,fid_minus_ig_minus_sg,-0.09024902490249025,0.3718744419119418
+Covertype,V2,path_r2,infidelity_ig_minus_sg,0.012709270927092706,0.9001278100169456
+Covertype,V3,path_gcos,input_free_vs_ig,0.48042791159990933,4.224383537342618e-07
+Covertype,V3,path_gcos,spearman_vs_ig,0.2482865906446022,0.012746161479869976
+Covertype,V3,path_gcos,fid_minus_gap_vs_target,0.03963996399639964,0.6953760473667325
+Covertype,V3,path_gcos,infidelity_gap_vs_target,-0.3092349234923492,0.0017446220907653043
+Covertype,V3,path_gcos,fid_minus_ig_minus_sg,0.003768376837683768,0.9703174722539434
+Covertype,V3,path_gcos,infidelity_ig_minus_sg,-0.12328832883288328,0.2216882477142089
+Covertype,V3,gcos,input_free_vs_ig,-0.28521693020164046,0.00402355714360433
+Covertype,V3,gcos,spearman_vs_ig,-0.25359432294605866,0.010902102177468755
+Covertype,V3,gcos,fid_minus_gap_vs_target,0.1166276627662766,0.24786034486202307
+Covertype,V3,gcos,infidelity_gap_vs_target,0.438067806780678,5.1603052972357915e-06
+Covertype,V3,gcos,fid_minus_ig_minus_sg,0.2799279927992799,0.004791748240433147
+Covertype,V3,gcos,infidelity_ig_minus_sg,0.14912691269126913,0.13865615123485142
+Covertype,V3,path_r2,input_free_vs_ig,0.2540083849282825,0.010768594727715228
+Covertype,V3,path_r2,spearman_vs_ig,0.17893182162410015,0.07487541607556542
+Covertype,V3,path_r2,fid_minus_gap_vs_target,0.019561956195619564,0.8468190905607841
+Covertype,V3,path_r2,infidelity_gap_vs_target,-0.3636123612361235,0.00020038156115433035
+Covertype,V3,path_r2,fid_minus_ig_minus_sg,-0.08333633363336332,0.4097571198619721
+Covertype,V3,path_r2,infidelity_ig_minus_sg,-0.1645004500450045,0.10194745275467483
