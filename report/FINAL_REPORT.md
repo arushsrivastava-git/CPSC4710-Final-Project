@@ -10,6 +10,7 @@ This document synthesizes all completed stages of the project into direct answer
 - Surrogate V0–V3 explainability evaluation: [`docs/SURROGATE_EXPLAINERS_REPORT.md`](../docs/SURROGATE_EXPLAINERS_REPORT.md)
 - Exploratory Data Analysis (EDA): [`docs/EDA_REPORT.md`](../docs/EDA_REPORT.md)
 - Covertype IG-path diagnosis & fix: [`docs/COVERTYPE_PATH_DIAGNOSIS.md`](../docs/COVERTYPE_PATH_DIAGNOSIS.md)
+- Extended studies (3-seed replication, ReLU/Small-MLP contrast, `σ`/size ablation, `lime` cross-check): [`docs/OPTION2_REPORT.md`](../docs/OPTION2_REPORT.md)
 
 ---
 
@@ -63,20 +64,23 @@ This document synthesizes all completed stages of the project into direct answer
 
 - **RQ1 (Surrogate fidelity & cost):** Yes — Sobolev training (**V1**) improves gradient cosine over **V0** on 100% of 626 paired fits (`+0.015` overall, `+0.047` on Covertype) while also improving output `R²` (`0.992 → 0.998`). **V2** (cosine gradient) and **V3** (+MMD on probabilities) tie **V1** within `0.002` `gcos` (V3 adds no benefit). On an idle M4 (1 CPU thread, `runs/surrogates_timing_clean/`), median fit times are **3.12 s** (`V0`, `0.010 s/epoch`), **17.05 s** (`V1`, ~5.5× `V0`: ~2× per-epoch cost × ~2.4× epochs), **12.77 s** (`V2`), and **37.47 s** (`V3`, ~6× `V0` per epoch); three individual fits still saw macOS efficiency-core slowdowns inflating mean wall time (`119.3 s` for `V1`).
 - **RQ2 (Explanation faithfulness):** `V1 IG` clearly outperforms `LIME-linear` on MAGIC (`fid⁻ 0.54` vs `0.94`; 4× lower infidelity; `0.91` vs `0.58` input-free rank agreement; `0.99` vs `0.54` sign agreement) and on Covertype alignment (`0.75` vs `0.42`). It outperforms `V0 IG` on alignment (`0.84 → 0.91` MAGIC, `0.68 → 0.75` Covertype) and MAGIC `fid⁻` (`0.72 → 0.54`). Against `Direct IG` on the target, `V1 IG` matches rather than surpasses it, and loses on Covertype infidelity (`10.74` vs `6.99`) due to out-of-cloud path error.
-- **RQ3 (Surrogate complexity):** Tuned on validation points (`SURROGATE_V0.md`): smooth activations (SiLU/GELU) beat ReLU (`gcos 0.971` vs `0.932`), dropout hurts, and capacity gains plateau around depth 4, width 128. Target-architecture complexity contrast (TabM / plain MLP) remains unimplemented.
+- **RQ3 (Surrogate & target complexity):**
+  - Surrogate tuning (`SURROGATE_V0.md`): smooth activations (SiLU/GELU) beat ReLU (`gcos 0.971` vs `0.932`), dropout hurts, and shrinking to `depth=2, width=64` degrades downstream explanations (`MAGIC fid⁻ 0.294 → 0.578`, agreement `0.930 → 0.896`).
+  - Target contrast (`OPTION2_REPORT.md` §2): On a small plain MLP (`2,497` params), `LIME-linear` improves sharply on MAGIC (`infidelity 8.01` vs `49.65` on GELU ResNet), shrinking `V1 IG`'s advantage from `-36.7` to `-1.77` — confirming the nonlinear surrogate's payoff grows with target complexity. Conversely, on a piecewise-linear **ReLU ResNet**, smooth `V1 IG` actually outperforms noisy `Direct IG` on `fid⁻` on both datasets (MAGIC `0.580` vs `0.793`; Covertype `0.961` vs `1.191`).
 - **RQ4 (Dataset effects):** Conclusions hold cleanly across dataset regimes: gains are minimal on near-linear controls (Breast Cancer, Spambase) where LIME-linear already reaches `R² ≈ 0.95`, and largest on locally nonlinear datasets (MAGIC, Covertype).
 - **RQ5 (Correlated features):** On near-duplicate pairs (`|r| ≥ 0.9`: 22 pairs in Breast Cancer, `word_freq_857/415` in Spambase, `fConc/fConc1` in MAGIC), `V1 IG` closely preserves Direct IG’s feature ordering (**2.9–3.0%** ranking flips), whereas `LIME-linear (σ=0.5)` flips **8.5–20.0%** and `SmoothGrad×input` flips **9.7–17.0%**.
 - **RQ6 (Explainer, baseline & path sensitivity):**
   - Opposite-class removal baseline preserves the ordering (`Direct IG ≈ V1 IG ≤ LIME-linear`).
   - `V1 SmoothGrad×input` reproduces `Direct SmoothGrad×input` at `0.99–1.00` input-free Spearman because it stays inside the `σ`-ball.
   - `IG(g)` relies on the path `x' = 0 → x0`: per-point `path_gcos` correlates strongly with `V1 IG` agreement (`ρ = +0.46` Covertype to `+0.96` Spambase), explaining Covertype’s infidelity gap vs `Direct IG`. Still, `V1 IG` beats `V1 SG×in` on Covertype across infidelity (`10.7` vs `16.0`), agreement (`0.75` vs `0.50`), and sign agreement (`0.95` vs `0.81`).
-  - **Path-fix confirmation (`docs/COVERTYPE_PATH_DIAGNOSIS.md`):** Keeping IG inside the `σ√d` ball (`x'_ball`) erases the Covertype infidelity gap (`2.07` vs `2.06`, `p = 0.77`), and splitting 20% of the 4,000-sample training budget onto the IG path (`V1+path`, 20 Covertype points) cuts `|Δ total effect|` (`2.48 → 0.29`), closes the `x' = 0` infidelity gap (`14.83 → 9.24` vs `Direct IG 9.45`), and lifts input-free Spearman (`0.729 → 0.906`).
+  - **Path-fix confirmation (`docs/COVERTYPE_PATH_DIAGNOSIS.md`):** Keeping IG inside the `σ√d` ball (`x'_ball`) erases the Covertype infidelity gap (`2.07` vs `2.06`, `p = 0.77`), and splitting 20% of the 4,000-sample training budget onto the IG path (`V1+path`, 20 Covertype points) keeps in-cloud `gcos` (`0.985 → 0.983`), lifts `path_gcos` (`0.657 → 0.997`), eliminates `|Δ total effect|` (`2.48 → 0.01`), matches `Direct IG` infidelity (`9.47` vs `9.45`), and lifts input-free Spearman (`0.729 → 0.995`).
+  - **Multi-seed & `σ`/LIME checks (`docs/OPTION2_REPORT.md`):** MAGIC infidelity and MAGIC/Covertype rank alignment replicate across all 3 ResNet seeds (`n = 300`, Holm `p ≤ 1.5e-08`), `σ = 0.5` beats `0.25` and `1.0`, and uniform ridge matches proximity-weighted ridge (`Spearman ≥ 0.985`).
 
 ---
 
 ## 5. Key Limitations & Remaining Work
 
-1. **Explainers run on seed 0 (`n = 86/100`) only:** Larger `n` on MAGIC/Covertype and multi-seed surrogate explainer runs (seeds 1 & 2) are needed to tighten `fid⁺`/`fid⁻` CIs.
-2. **Ablations of `σ` and surrogate size on downstream faithfulness** (`σ = 0.5` only so far), **target hyperparameter tuning** (D9), **`lime` package cross-check** (D27), and **secondary targets (TabM, plain MLP / ReLU contrast)** are not yet done.
+1. **Multi-seed explainers cover MAGIC & Covertype (`n = 300`); controls stay on seed 0:** Breast Cancer and Spambase explainers remain at seed 0 (`n = 86/100`), though their linear baseline is already near-saturated across seeds.
+2. **Optional / deferred items:** Secondary **TabM** target architecture and target ResNet hyperparameter tuning (D9) were not run.
 3. **Open team sign-offs (`docs/DESIGN_DECISIONS.md`):** D16 (added datasets), D33 (reporting infidelity + input-free agreement alongside `fid⁺`/`fid⁻`), and D41/D53 (V3 MMD definition or removal).
 4. **EDA completed (`docs/EDA_REPORT.md`):** Validates `log1p` on Spambase (D8: halves skew, `+2.32%` LR accuracy) and documents all 24 correlated feature pairs (`|r| ≥ 0.90`).

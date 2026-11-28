@@ -1,0 +1,14 @@
+{
+  "timestamp_utc": "2026-11-28T00:06:08+00:00",
+  "python": "3.11.16",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "torch": "2.15.0",
+  "numpy": "2.4.6",
+  "sklearn": "1.9.1",
+  "git_commit": "cccc113",
+  "git_dirty": true,
+  "config_hash": "8e69c731",
+  "device": "cpu",
+  "config_path": "configs/target_covtype_small_mlp.yaml"
+}

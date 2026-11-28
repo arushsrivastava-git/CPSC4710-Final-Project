@@ -1,0 +1,129 @@
+dataset,scope,metric,comparison (A - B),mean diff [95% CI],A better rate,p (Wilcoxon),p (Holm)
+MAGIC,"pooled (3 seeds, n=300)",fid+,V1 IG vs LIME-linear (σ=0.5),"0.133 [-0.036, 0.297]",57%,0.024215055917763156,0.07264516775328947
+MAGIC,"pooled (3 seeds, n=300)",fid+,V1 IG vs V0 IG,"-0.046 [-0.148, 0.051]",47%,0.8788725554200193,0.8788725554200193
+MAGIC,"pooled (3 seeds, n=300)",fid+,V1 IG vs Direct IG,"0.017 [-0.079, 0.107]",42%,0.26981770747842737,0.5396354149568547
+MAGIC,"pooled (3 seeds, n=300)",fid+,V0 IG vs LIME-linear (σ=0.5),"0.179 [0.019, 0.337]",57%,0.005052351779117501,0.020209407116470002
+MAGIC,"pooled (3 seeds, n=300)",fid-,V1 IG vs LIME-linear (σ=0.5),"-0.125 [-0.282, 0.018]",53%,0.10610281946717688,0.4244112778687075
+MAGIC,"pooled (3 seeds, n=300)",fid-,V1 IG vs V0 IG,"-0.058 [-0.151, 0.039]",49%,0.2230480195418898,0.6691440586256694
+MAGIC,"pooled (3 seeds, n=300)",fid-,V1 IG vs Direct IG,"-0.014 [-0.116, 0.078]",40%,0.8858706908969444,0.8858706908969444
+MAGIC,"pooled (3 seeds, n=300)",fid-,V0 IG vs LIME-linear (σ=0.5),"-0.067 [-0.224, 0.074]",51%,0.3154541541646917,0.6691440586256694
+MAGIC,"pooled (3 seeds, n=300)",infidelity,V1 IG vs LIME-linear (σ=0.5),"-25.561 [-28.983, -22.248]",84%,1.8045134760780787e-38,7.218053904312315e-38
+MAGIC,"pooled (3 seeds, n=300)",infidelity,V1 IG vs V0 IG,"-0.062 [-0.456, 0.351]",53%,0.1789568385851057,0.1789568385851057
+MAGIC,"pooled (3 seeds, n=300)",infidelity,V1 IG vs Direct IG,"0.471 [0.048, 0.877]",42%,4.938433078307886e-05,9.876866156615772e-05
+MAGIC,"pooled (3 seeds, n=300)",infidelity,V0 IG vs LIME-linear (σ=0.5),"-25.499 [-29.014, -22.130]",82%,8.251940772794164e-38,2.4755822318382493e-37
+MAGIC,"pooled (3 seeds, n=300)",input-free Spearman,V1 IG vs LIME-linear (σ=0.5),"0.343 [0.316, 0.370]",96%,2.587031189095506e-48,1.0348124756382024e-47
+MAGIC,"pooled (3 seeds, n=300)",input-free Spearman,V1 IG vs V0 IG,"0.057 [0.047, 0.067]",72%,3.309382845278445e-27,3.309382845278445e-27
+MAGIC,"pooled (3 seeds, n=300)",input-free Spearman,V1 IG vs Direct IG,"-0.062 [-0.076, -0.050]",0%,8.143573935307019e-48,2.4430721805921057e-47
+MAGIC,"pooled (3 seeds, n=300)",input-free Spearman,V0 IG vs LIME-linear (σ=0.5),"0.286 [0.259, 0.313]",91%,3.507238638614731e-45,7.014477277229461e-45
+MAGIC,seed 0 (n=100),fid+,V1 IG vs LIME-linear (σ=0.5),"0.296 [-0.066, 0.653]",58%,0.08940730920445931,0.26822192761337793
+MAGIC,seed 0 (n=100),fid+,V1 IG vs V0 IG,"-0.077 [-0.348, 0.158]",52%,0.7941912417530284,1.0
+MAGIC,seed 0 (n=100),fid+,V1 IG vs Direct IG,"-0.064 [-0.313, 0.158]",43%,1.0,1.0
+MAGIC,seed 0 (n=100),fid+,V0 IG vs LIME-linear (σ=0.5),"0.372 [0.043, 0.697]",56%,0.01750703830017993,0.07002815320071971
+MAGIC,seed 0 (n=100),fid-,V1 IG vs LIME-linear (σ=0.5),"-0.403 [-0.778, -0.113]",59%,0.015642897586608466,0.06257159034643386
+MAGIC,seed 0 (n=100),fid-,V1 IG vs V0 IG,"-0.178 [-0.339, -0.023]",54%,0.044472087731615956,0.13341626319484787
+MAGIC,seed 0 (n=100),fid-,V1 IG vs Direct IG,"0.003 [-0.279, 0.239]",39%,0.38327807457180785,0.38327807457180785
+MAGIC,seed 0 (n=100),fid-,V0 IG vs LIME-linear (σ=0.5),"-0.225 [-0.602, 0.067]",52%,0.170097181820957,0.340194363641914
+MAGIC,seed 0 (n=100),infidelity,V1 IG vs LIME-linear (σ=0.5),"-37.582 [-45.156, -30.130]",86%,1.822758080253685e-15,6.345075404346619e-15
+MAGIC,seed 0 (n=100),infidelity,V1 IG vs V0 IG,"0.094 [-0.441, 0.667]",55%,0.46815359816538893,0.46815359816538893
+MAGIC,seed 0 (n=100),infidelity,V1 IG vs Direct IG,"0.900 [-0.138, 1.826]",28%,1.3832149770917264e-06,2.766429954183453e-06
+MAGIC,seed 0 (n=100),infidelity,V0 IG vs LIME-linear (σ=0.5),"-37.677 [-45.417, -30.211]",86%,1.5862688510866548e-15,6.345075404346619e-15
+MAGIC,seed 0 (n=100),input-free Spearman,V1 IG vs LIME-linear (σ=0.5),"0.333 [0.284, 0.383]",92%,4.721272923323449e-16,1.4163818769970347e-15
+MAGIC,seed 0 (n=100),input-free Spearman,V1 IG vs V0 IG,"0.069 [0.049, 0.089]",76%,1.2165665476470076e-09,1.2165665476470076e-09
+MAGIC,seed 0 (n=100),input-free Spearman,V1 IG vs Direct IG,"-0.088 [-0.116, -0.065]",0%,7.687259098641709e-17,3.0749036394566835e-16
+MAGIC,seed 0 (n=100),input-free Spearman,V0 IG vs LIME-linear (σ=0.5),"0.264 [0.217, 0.313]",88%,4.583377134085079e-15,9.166754268170158e-15
+MAGIC,seed 1 (n=100),fid+,V1 IG vs LIME-linear (σ=0.5),"0.060 [-0.168, 0.273]",56%,0.2849259401528399,1.0
+MAGIC,seed 1 (n=100),fid+,V1 IG vs V0 IG,"-0.003 [-0.104, 0.100]",39%,0.5660379380122115,1.0
+MAGIC,seed 1 (n=100),fid+,V1 IG vs Direct IG,"0.012 [-0.106, 0.114]",39%,0.5175225203908931,1.0
+MAGIC,seed 1 (n=100),fid+,V0 IG vs LIME-linear (σ=0.5),"0.063 [-0.176, 0.293]",56%,0.2579671879817931,1.0
+MAGIC,seed 1 (n=100),fid-,V1 IG vs LIME-linear (σ=0.5),"0.144 [-0.052, 0.351]",44%,0.219641494682706,0.658924484048118
+MAGIC,seed 1 (n=100),fid-,V1 IG vs V0 IG,"0.090 [-0.053, 0.275]",40%,0.1565033015588405,0.626013206235362
+MAGIC,seed 1 (n=100),fid-,V1 IG vs Direct IG,"0.044 [-0.024, 0.116]",35%,0.3704226229653892,0.7408452459307784
+MAGIC,seed 1 (n=100),fid-,V0 IG vs LIME-linear (σ=0.5),"0.055 [-0.124, 0.230]",46%,0.46815359816538893,0.7408452459307784
+MAGIC,seed 1 (n=100),infidelity,V1 IG vs LIME-linear (σ=0.5),"-15.486 [-18.996, -12.162]",82%,8.357904103678267e-13,2.50737123110348e-12
+MAGIC,seed 1 (n=100),infidelity,V1 IG vs V0 IG,"0.135 [-0.289, 0.657]",47%,0.8987678439874949,1.0
+MAGIC,seed 1 (n=100),infidelity,V1 IG vs Direct IG,"-0.207 [-0.726, 0.170]",55%,0.5269610710548687,1.0
+MAGIC,seed 1 (n=100),infidelity,V0 IG vs LIME-linear (σ=0.5),"-15.621 [-19.086, -12.372]",82%,2.6738381311720437e-13,1.0695352524688175e-12
+MAGIC,seed 1 (n=100),input-free Spearman,V1 IG vs LIME-linear (σ=0.5),"0.311 [0.271, 0.352]",96%,1.6867822258762062e-17,5.393610654423114e-17
+MAGIC,seed 1 (n=100),input-free Spearman,V1 IG vs V0 IG,"0.052 [0.037, 0.068]",71%,4.76724943655388e-12,4.76724943655388e-12
+MAGIC,seed 1 (n=100),input-free Spearman,V1 IG vs Direct IG,"-0.054 [-0.078, -0.035]",0%,1.3484026636057785e-17,5.393610654423114e-17
+MAGIC,seed 1 (n=100),input-free Spearman,V0 IG vs LIME-linear (σ=0.5),"0.259 [0.216, 0.302]",90%,1.1274887806315137e-15,2.2549775612630273e-15
+MAGIC,seed 2 (n=100),fid+,V1 IG vs LIME-linear (σ=0.5),"0.042 [-0.229, 0.296]",57%,0.2895979344328722,0.7143372427760714
+MAGIC,seed 2 (n=100),fid+,V1 IG vs V0 IG,"-0.058 [-0.187, 0.065]",50%,0.812223151926935,0.812223151926935
+MAGIC,seed 2 (n=100),fid+,V1 IG vs Direct IG,"0.102 [0.017, 0.196]",43%,0.1579372155306985,0.631748862122794
+MAGIC,seed 2 (n=100),fid+,V0 IG vs LIME-linear (σ=0.5),"0.100 [-0.161, 0.352]",59%,0.23811241425869045,0.7143372427760714
+MAGIC,seed 2 (n=100),fid-,V1 IG vs LIME-linear (σ=0.5),"-0.116 [-0.333, 0.101]",56%,0.1487118509560032,0.5124174536774342
+MAGIC,seed 2 (n=100),fid-,V1 IG vs V0 IG,"-0.085 [-0.246, 0.082]",53%,0.2349141808911246,0.5124174536774342
+MAGIC,seed 2 (n=100),fid-,V1 IG vs Direct IG,"-0.090 [-0.221, 0.021]",46%,0.12810436341935855,0.5124174536774342
+MAGIC,seed 2 (n=100),fid-,V0 IG vs LIME-linear (σ=0.5),"-0.031 [-0.245, 0.188]",55%,0.3678570111816455,0.5124174536774342
+MAGIC,seed 2 (n=100),infidelity,V1 IG vs LIME-linear (σ=0.5),"-23.616 [-28.881, -18.501]",83%,3.364689952948778e-13,1.3458759811795111e-12
+MAGIC,seed 2 (n=100),infidelity,V1 IG vs V0 IG,"-0.416 [-1.359, 0.614]",57%,0.11217194781344618,0.11217194781344618
+MAGIC,seed 2 (n=100),infidelity,V1 IG vs Direct IG,"0.720 [0.208, 1.326]",43%,0.015791283450949926,0.03158256690189985
+MAGIC,seed 2 (n=100),infidelity,V0 IG vs LIME-linear (σ=0.5),"-23.199 [-28.615, -18.139]",79%,3.1042302951154134e-12,9.31269088534624e-12
+MAGIC,seed 2 (n=100),input-free Spearman,V1 IG vs LIME-linear (σ=0.5),"0.386 [0.338, 0.436]",99%,4.00485165247184e-18,1.601940660988736e-17
+MAGIC,seed 2 (n=100),input-free Spearman,V1 IG vs V0 IG,"0.051 [0.033, 0.070]",70%,3.577393473207445e-09,3.577393473207445e-09
+MAGIC,seed 2 (n=100),input-free Spearman,V1 IG vs Direct IG,"-0.045 [-0.063, -0.031]",0%,7.163478153885124e-17,1.4326956307770248e-16
+MAGIC,seed 2 (n=100),input-free Spearman,V0 IG vs LIME-linear (σ=0.5),"0.335 [0.289, 0.384]",95%,1.6351654014111014e-17,4.9054962042333043e-17
+Covertype,"pooled (3 seeds, n=300)",fid+,V1 IG vs LIME-linear (σ=0.5),"0.034 [-0.093, 0.161]",51%,0.3876754076938145,1.0
+Covertype,"pooled (3 seeds, n=300)",fid+,V1 IG vs V0 IG,"0.014 [-0.105, 0.134]",52%,0.7779139680343768,1.0
+Covertype,"pooled (3 seeds, n=300)",fid+,V1 IG vs Direct IG,"-0.062 [-0.158, 0.036]",44%,0.09064889067855164,0.36259556271420657
+Covertype,"pooled (3 seeds, n=300)",fid+,V0 IG vs LIME-linear (σ=0.5),"0.019 [-0.105, 0.144]",52%,0.5570701492925271,1.0
+Covertype,"pooled (3 seeds, n=300)",fid-,V1 IG vs LIME-linear (σ=0.5),"0.008 [-0.154, 0.176]",55%,0.3095690551310434,1.0
+Covertype,"pooled (3 seeds, n=300)",fid-,V1 IG vs V0 IG,"-0.019 [-0.160, 0.124]",52%,0.6654401667231288,1.0
+Covertype,"pooled (3 seeds, n=300)",fid-,V1 IG vs Direct IG,"0.034 [-0.083, 0.153]",48%,0.5993174369215091,1.0
+Covertype,"pooled (3 seeds, n=300)",fid-,V0 IG vs LIME-linear (σ=0.5),"0.027 [-0.124, 0.180]",50%,0.6889115300364435,1.0
+Covertype,"pooled (3 seeds, n=300)",infidelity,V1 IG vs LIME-linear (σ=0.5),"0.245 [-0.964, 1.408]",51%,0.9506859423970688,0.9506859423970688
+Covertype,"pooled (3 seeds, n=300)",infidelity,V1 IG vs V0 IG,"-0.894 [-1.725, -0.056]",58%,0.008486203903225801,0.025458611709677403
+Covertype,"pooled (3 seeds, n=300)",infidelity,V1 IG vs Direct IG,"2.959 [2.155, 3.842]",27%,7.282245077304328e-19,2.912898030921731e-18
+Covertype,"pooled (3 seeds, n=300)",infidelity,V0 IG vs LIME-linear (σ=0.5),"1.139 [-0.108, 2.402]",48%,0.22949415078938162,0.45898830157876325
+Covertype,"pooled (3 seeds, n=300)",input-free Spearman,V1 IG vs LIME-linear (σ=0.5),"0.327 [0.288, 0.366]",84%,9.425175561146622e-36,2.8275526683439867e-35
+Covertype,"pooled (3 seeds, n=300)",input-free Spearman,V1 IG vs V0 IG,"0.084 [0.054, 0.113]",60%,1.4862327677054564e-08,1.4862327677054564e-08
+Covertype,"pooled (3 seeds, n=300)",input-free Spearman,V1 IG vs Direct IG,"-0.253 [-0.276, -0.230]",0%,8.768862511068037e-51,3.507545004427215e-50
+Covertype,"pooled (3 seeds, n=300)",input-free Spearman,V0 IG vs LIME-linear (σ=0.5),"0.243 [0.203, 0.283]",76%,2.4730045280942845e-26,4.946009056188569e-26
+Covertype,seed 0 (n=100),fid+,V1 IG vs LIME-linear (σ=0.5),"-0.038 [-0.263, 0.184]",49%,0.8689128190274791,1.0
+Covertype,seed 0 (n=100),fid+,V1 IG vs V0 IG,"-0.001 [-0.221, 0.233]",51%,0.7622156087305044,1.0
+Covertype,seed 0 (n=100),fid+,V1 IG vs Direct IG,"-0.095 [-0.292, 0.105]",44%,0.1989927172666658,0.7959708690666631
+Covertype,seed 0 (n=100),fid+,V0 IG vs LIME-linear (σ=0.5),"-0.037 [-0.259, 0.181]",46%,0.9369678210300386,1.0
+Covertype,seed 0 (n=100),fid-,V1 IG vs LIME-linear (σ=0.5),"-0.105 [-0.393, 0.177]",55%,0.39573316385218726,1.0
+Covertype,seed 0 (n=100),fid-,V1 IG vs V0 IG,"-0.057 [-0.308, 0.189]",47%,0.7938513827119553,1.0
+Covertype,seed 0 (n=100),fid-,V1 IG vs Direct IG,"0.071 [-0.144, 0.301]",49%,0.7934974328590314,1.0
+Covertype,seed 0 (n=100),fid-,V0 IG vs LIME-linear (σ=0.5),"-0.048 [-0.338, 0.236]",48%,0.9042127340742919,1.0
+Covertype,seed 0 (n=100),infidelity,V1 IG vs LIME-linear (σ=0.5),"0.606 [-1.300, 2.594]",52%,0.9670887024899815,1.0
+Covertype,seed 0 (n=100),infidelity,V1 IG vs V0 IG,"-0.599 [-2.225, 0.947]",54%,0.5916968660875195,1.0
+Covertype,seed 0 (n=100),infidelity,V1 IG vs Direct IG,"3.749 [2.296, 5.410]",19%,1.566822652812303e-10,6.267290611249212e-10
+Covertype,seed 0 (n=100),infidelity,V0 IG vs LIME-linear (σ=0.5),"1.205 [-1.077, 3.605]",52%,0.8500082762349129,1.0
+Covertype,seed 0 (n=100),input-free Spearman,V1 IG vs LIME-linear (σ=0.5),"0.327 [0.256, 0.399]",84%,1.403779386991011e-12,4.211338160973033e-12
+Covertype,seed 0 (n=100),input-free Spearman,V1 IG vs V0 IG,"0.063 [0.012, 0.116]",57%,0.02077582229587899,0.02077582229587899
+Covertype,seed 0 (n=100),input-free Spearman,V1 IG vs Direct IG,"-0.255 [-0.298, -0.216]",0%,3.879450116150748e-18,1.551780046460299e-17
+Covertype,seed 0 (n=100),input-free Spearman,V0 IG vs LIME-linear (σ=0.5),"0.264 [0.200, 0.330]",77%,3.871434854222488e-11,7.742869708444977e-11
+Covertype,seed 1 (n=100),fid+,V1 IG vs LIME-linear (σ=0.5),"0.104 [-0.128, 0.336]",56%,0.33395948157301447,1.0
+Covertype,seed 1 (n=100),fid+,V1 IG vs V0 IG,"0.027 [-0.210, 0.258]",52%,0.7439395352842529,1.0
+Covertype,seed 1 (n=100),fid+,V1 IG vs Direct IG,"-0.036 [-0.209, 0.135]",48%,0.5162130548574644,1.0
+Covertype,seed 1 (n=100),fid+,V0 IG vs LIME-linear (σ=0.5),"0.077 [-0.168, 0.321]",54%,0.5893232417473824,1.0
+Covertype,seed 1 (n=100),fid-,V1 IG vs LIME-linear (σ=0.5),"0.145 [-0.190, 0.494]",55%,0.7491470801654898,1.0
+Covertype,seed 1 (n=100),fid-,V1 IG vs V0 IG,"-0.011 [-0.294, 0.280]",53%,0.5964572394238804,1.0
+Covertype,seed 1 (n=100),fid-,V1 IG vs Direct IG,"-0.029 [-0.264, 0.188]",48%,0.7667149269229389,1.0
+Covertype,seed 1 (n=100),fid-,V0 IG vs LIME-linear (σ=0.5),"0.155 [-0.163, 0.486]",47%,0.9917699870208231,1.0
+Covertype,seed 1 (n=100),infidelity,V1 IG vs LIME-linear (σ=0.5),"0.193 [-2.404, 2.596]",46%,0.41121370964410997,0.41121370964410997
+Covertype,seed 1 (n=100),infidelity,V1 IG vs V0 IG,"-0.697 [-2.272, 0.922]",58%,0.1260032256333533,0.26243763364487177
+Covertype,seed 1 (n=100),infidelity,V1 IG vs Direct IG,"3.515 [2.078, 5.152]",26%,9.853585498721035e-08,3.941434199488414e-07
+Covertype,seed 1 (n=100),infidelity,V0 IG vs LIME-linear (σ=0.5),"0.889 [-1.451, 3.080]",41%,0.08747921121495726,0.26243763364487177
+Covertype,seed 1 (n=100),input-free Spearman,V1 IG vs LIME-linear (σ=0.5),"0.302 [0.240, 0.365]",81%,1.5142880261069638e-12,4.542864078320891e-12
+Covertype,seed 1 (n=100),input-free Spearman,V1 IG vs V0 IG,"0.129 [0.075, 0.186]",64%,4.172867689839116e-05,4.172867689839116e-05
+Covertype,seed 1 (n=100),input-free Spearman,V1 IG vs Direct IG,"-0.300 [-0.343, -0.260]",0%,3.863937814387154e-18,1.5455751257548616e-17
+Covertype,seed 1 (n=100),input-free Spearman,V0 IG vs LIME-linear (σ=0.5),"0.173 [0.092, 0.252]",69%,1.1380697112379632e-05,2.2761394224759263e-05
+Covertype,seed 2 (n=100),fid+,V1 IG vs LIME-linear (σ=0.5),"0.036 [-0.168, 0.229]",49%,0.48518973727290216,1.0
+Covertype,seed 2 (n=100),fid+,V1 IG vs V0 IG,"0.017 [-0.132, 0.157]",53%,0.5717834021641164,1.0
+Covertype,seed 2 (n=100),fid+,V1 IG vs Direct IG,"-0.055 [-0.180, 0.059]",41%,0.232102801252682,0.928411205010728
+Covertype,seed 2 (n=100),fid+,V0 IG vs LIME-linear (σ=0.5),"0.018 [-0.170, 0.187]",55%,0.4618514981768562,1.0
+Covertype,seed 2 (n=100),fid-,V1 IG vs LIME-linear (σ=0.5),"-0.014 [-0.236, 0.225]",55%,0.5025560930996884,1.0
+Covertype,seed 2 (n=100),fid-,V1 IG vs V0 IG,"0.011 [-0.186, 0.210]",57%,0.5298387656557351,1.0
+Covertype,seed 2 (n=100),fid-,V1 IG vs Direct IG,"0.060 [-0.092, 0.218]",47%,0.7093421839849126,1.0
+Covertype,seed 2 (n=100),fid-,V0 IG vs LIME-linear (σ=0.5),"-0.025 [-0.192, 0.147]",54%,0.5382508806114013,1.0
+Covertype,seed 2 (n=100),infidelity,V1 IG vs LIME-linear (σ=0.5),"-0.063 [-1.665, 1.611]",55%,0.33395948157301447,0.6679189631460289
+Covertype,seed 2 (n=100),infidelity,V1 IG vs V0 IG,"-1.386 [-2.495, -0.417]",63%,0.00709805864091565,0.02129417592274695
+Covertype,seed 2 (n=100),infidelity,V1 IG vs Direct IG,"1.613 [0.575, 2.982]",37%,0.0013528847621704842,0.005411539048681937
+Covertype,seed 2 (n=100),infidelity,V0 IG vs LIME-linear (σ=0.5),"1.323 [-0.519, 3.261]",52%,0.8446222853530765,0.8446222853530765
+Covertype,seed 2 (n=100),input-free Spearman,V1 IG vs LIME-linear (σ=0.5),"0.353 [0.281, 0.424]",86%,1.620772037453509e-13,4.2232597175455886e-13
+Covertype,seed 2 (n=100),input-free Spearman,V1 IG vs V0 IG,"0.060 [0.019, 0.101]",60%,0.0005015617217064168,0.0005015617217064168
+Covertype,seed 2 (n=100),input-free Spearman,V1 IG vs Direct IG,"-0.203 [-0.241, -0.169]",0%,5.654090135885841e-18,2.2616360543543363e-17
+Covertype,seed 2 (n=100),input-free Spearman,V0 IG vs LIME-linear (σ=0.5),"0.293 [0.236, 0.353]",83%,1.4077532391818628e-13,4.2232597175455886e-13

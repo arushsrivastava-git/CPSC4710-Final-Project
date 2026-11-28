@@ -1,0 +1,46 @@
+{
+  "config_hash": "8e69c731",
+  "n_seeds": 1,
+  "aggregate": {
+    "train_accuracy": {
+      "mean": 0.8616428571428572,
+      "std": 0.0
+    },
+    "train_auc": {
+      "mean": 0.9361609340578034,
+      "std": 0.0
+    },
+    "train_log_loss": {
+      "mean": 0.31973712107879576,
+      "std": 0.0
+    },
+    "val_accuracy": {
+      "mean": 0.8203333333333334,
+      "std": 0.0
+    },
+    "val_auc": {
+      "mean": 0.8957138985642179,
+      "std": 0.0
+    },
+    "val_log_loss": {
+      "mean": 0.4101932215622149,
+      "std": 0.0
+    },
+    "test_accuracy": {
+      "mean": 0.818,
+      "std": 0.0
+    },
+    "test_auc": {
+      "mean": 0.8982905075194794,
+      "std": 0.0
+    },
+    "test_log_loss": {
+      "mean": 0.4047534863778187,
+      "std": 0.0
+    },
+    "train_seconds": {
+      "mean": 5.92,
+      "std": 0.0
+    }
+  }
+}

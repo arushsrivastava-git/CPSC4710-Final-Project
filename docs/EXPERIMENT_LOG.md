@@ -232,10 +232,29 @@ Evaluated `ig`, `smoothgrad`, `smoothgrad_x_input`, and `grad_x_input` on all 1,
 - **Covertype IG-path diagnosis & fix (`scripts/test_covertype_path_fix.py`):** On all 100 Covertype points, distance `||x0||` from
   `x'=0` correlates with `path_gcos` (`rho = -0.440`, `p = 4.55e-06`) and infidelity penalty (`rho = +0.446`, `p = 3.32e-06`). Using
   an in-ball baseline `x'_ball` erases the `V1 IG` vs `Direct IG` infidelity gap (`2.07` vs `2.06`, `p = 0.77`, raw Spearman `0.940`).
-  Retraining `V1` on 20 Covertype points with the same 4,000-sample budget split 80/20 (3,200 cloud + 800 noisy IG-path) lifts `path_gcos`
-  `0.657 -> 0.851`, cuts `|Δ total effect|` `2.48 -> 0.29`, closes the `x'=0` infidelity gap (`14.83 -> 9.24` vs `Direct IG 9.45`), and lifts
-  input-free Spearman `0.729 -> 0.906` (`docs/COVERTYPE_PATH_DIAGNOSIS.md`, `report/figures/covertype_path_fix.png`).
+  Retraining `V1` (`depth=4, width=128, SiLU, lam=10`) on 20 Covertype points with the same 4,000-sample budget split 80/20 (3,200 cloud + 800
+  noisy IG-path) keeps in-cloud `gcos` (`0.985 -> 0.983`), lifts `path_gcos` (`0.657 -> 0.997`), eliminates `|Δ total effect|` (`2.48 -> 0.01`),
+  matches `Direct IG` infidelity (`14.83 -> 9.47` vs `9.45`; `21.05 -> 13.80` vs `13.80` on the 10 worst points), and lifts input-free Spearman
+  `0.729 -> 0.995` (`docs/COVERTYPE_PATH_DIAGNOSIS.md`, `report/figures/covertype_path_fix.png`).
 - **Clean timing (`configs/surrogates_timing_clean.yaml`, 2478s):** Re-ran single-worker timing on an idle machine (load ~2.0) and
   regenerated `report/tables/surrogate_cost.md` and `report/figures/surrogate_fig6_cost.png`. Median fit time (1 thread): V0 `3.12 s`
   (`0.010 s/epoch`), V1 `17.05 s` (`5.5x` V0; `0.020 s/epoch` on P-cores), V2 `12.77 s`, V3 `37.47 s` (`0.062-0.065 s/epoch` on P-cores).
   Three background fits still experienced ~10x–30x macOS E-core scheduling slowdowns, inflating mean `train_seconds` (`V1` mean `119.3 s`).
+
+### 2026-11-27 — Option 2 extended experiments (`docs/OPTION2_REPORT.md`)
+- **Multi-seed replication (`configs/surrogates_nonlinear_ck{1,2}.yaml`, `scripts/run_multiseed_explainers.py`):** Trained & saved `V0` and `V1`
+  on MAGIC & Covertype for ResNet seeds 1 and 2 (100 pts each), giving `n = 300` paired observations per dataset across seeds 0, 1, 2.
+  MAGIC infidelity (`V1 IG 9.60` vs `LIME-linear 35.16`, Holm `p = 7.22e-38`) and input-free rank agreement (`MAGIC 0.94` vs `0.88` vs `0.59`;
+  `Covertype 0.75` vs `0.66` vs `0.42`, Holm `p <= 1.5e-08`) replicate across all 3 seeds; pooled `fid-` differences stay within noise.
+- **Target architecture contrast (`scripts/run_target_arch_contrast.py`, 40 pts/dataset):** Compared GELU ResNet, ReLU ResNet (`87.6%` MAGIC,
+  `85.8%` Covertype), and Small MLP (`2,497` params, `87.1%` MAGIC, `81.8%` Covertype). On ReLU ResNet, smooth `V1 IG` beats `Direct IG` on
+  `fid-` on both datasets (MAGIC `0.580` vs `0.793`; Covertype `0.961` vs `1.191`) and beats `LIME-linear` on MAGIC (`p = 0.011`). On Small MLP,
+  `LIME-linear` improves sharply (`infidelity 8.01` vs `49.65`), confirming `RQ3` target-complexity scaling.
+- **Sigma/size ablation & `lime` cross-check (`scripts/run_sigma_size_and_lime.py`):** `sigma = 0.5, d4xw128` outperforms `sigma = 0.25`,
+  `sigma = 1.0`, and `d2xw64` on alignment and `path_gcos`. Uniform ridge matches exponential-kernel weighted ridge (`Spearman >= 0.985`)
+  and agrees closely with official `lime` on near-linear controls (`0.89–0.90`).
+- Written: `docs/OPTION2_REPORT.md`, `report/tables/{multiseed_*,target_arch_*,sigma_size_ablation.*,lime_crosscheck.*}`, `report/figures/option2_fig{1,2,3}_*.png`.
+| 2026-11-27 19:05 | `target_magic_relu_resnet` | `9e00aa94` | `cccc113` | 1 | 0.8759 ± 0.0000 | 0.9330 ± 0.0000 | train target (magic); see runs/target_magic_relu_resnet/ |
+| 2026-11-27 19:06 | `target_covtype_relu_resnet` | `139acb2d` | `cccc113*` | 1 | 0.8577 ± 0.0000 | 0.9292 ± 0.0000 | train target (covtype_binary); see runs/target_covtype_relu_resnet/ |
+| 2026-11-27 19:06 | `target_magic_small_mlp` | `f571e0b9` | `cccc113*` | 1 | 0.8714 ± 0.0000 | 0.9260 ± 0.0000 | train target (magic); see runs/target_magic_small_mlp/ |
+| 2026-11-27 19:06 | `target_covtype_small_mlp` | `8e69c731` | `cccc113*` | 1 | 0.8180 ± 0.0000 | 0.8983 ± 0.0000 | train target (covtype_binary); see runs/target_covtype_small_mlp/ |

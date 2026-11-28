@@ -1,0 +1,2 @@
+seed,train_accuracy,train_auc,train_log_loss,val_accuracy,val_auc,val_log_loss,test_accuracy,test_auc,test_log_loss,n_params,best_epoch,epochs_run,best_val_loss,train_seconds,device
+0,0.8616428571428572,0.9361609340578034,0.31973712107879576,0.8203333333333334,0.8957138985642179,0.4101932215622149,0.818,0.8982905075194794,0.4047534863778187,2497,155,186,0.41019320487976074,5.92,cpu

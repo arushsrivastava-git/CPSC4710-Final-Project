@@ -165,8 +165,9 @@ def main():
     rest10 = order_pg[10:][np.linspace(0, len(order_pg) - 11, 10, dtype=int)]
     sel_idx = np.concatenate([worst10, rest10])
 
-    v1_yaml = load_config(PROJECT_ROOT / "configs" / "surrogate_v1.yaml")
+    v1_yaml = load_config(PROJECT_ROOT / "configs" / "surrogate_v1.yaml")["surrogate"]
     v1_cfg = SurrogateConfig(**{k: v for k, v in v1_yaml.items() if k in SurrogateConfig.__dataclass_fields__})
+    assert v1_cfg.variant == "v1" and v1_cfg.lam == 10.0 and v1_cfg.width == 128
     t0 = time.time()
     pb_rows = []
 
