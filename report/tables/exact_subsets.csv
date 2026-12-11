@@ -1,0 +1,17 @@
+dataset,metric,method,n_points,mean_gap_to_best_order,v1_minus_method_gap,diff_ci_low,diff_ci_high
+magic,fid_plus,lime_linear@0.5,100,3.315684,-0.132721,-0.348937,0.084065
+magic,fid_plus,v0_ig,100,3.137143,0.045820,-0.054419,0.154803
+magic,fid_plus,v1_ig,100,3.182963,0.000000,0.000000,0.000000
+magic,fid_plus,ig,100,3.199465,-0.016502,-0.107215,0.084789
+magic,fid_minus,lime_linear@0.5,100,3.255716,-0.125093,-0.276635,0.018194
+magic,fid_minus,v0_ig,100,3.188652,-0.058028,-0.152499,0.051521
+magic,fid_minus,v1_ig,100,3.130624,0.000000,0.000000,0.000000
+magic,fid_minus,ig,100,3.144893,-0.014270,-0.113098,0.071623
+covtype_binary,fid_plus,lime_linear@0.5,100,2.996439,-0.033916,-0.180090,0.109730
+covtype_binary,fid_plus,v0_ig,100,2.976970,-0.014448,-0.133707,0.107214
+covtype_binary,fid_plus,v1_ig,100,2.962523,0.000000,0.000000,0.000000
+covtype_binary,fid_plus,ig,100,2.900492,0.062030,-0.044272,0.163530
+covtype_binary,fid_minus,lime_linear@0.5,100,3.066722,0.008405,-0.186678,0.215393
+covtype_binary,fid_minus,v0_ig,100,3.094160,-0.019032,-0.156486,0.123112
+covtype_binary,fid_minus,v1_ig,100,3.075127,0.000000,0.000000,0.000000
+covtype_binary,fid_minus,ig,100,3.041298,0.033829,-0.074564,0.140129

@@ -513,6 +513,7 @@ Work completed so far (plan steps 1 to 5, 7, 8 partially, 9 to 29, 31 to 35 part
 | Extended studies (Option 2): 3-seed replication, ReLU/Small-MLP contrast, `sigma`/size ablation, `lime` cross-check | `docs/OPTION2_REPORT.md`, `scripts/run_multiseed_explainers.py`, `scripts/run_target_arch_contrast.py`, `scripts/run_sigma_size_and_lime.py`, `report/figures/option2_fig*` | done: MAGIC infidelity & MAGIC/Covertype rank alignment replicate across all 3 ResNet seeds (300 pts, `p <= 1.5e-08`); `V1 IG` beats `Direct IG` on `fid-` for ReLU ResNet; `sigma=0.5, d4xw128` is optimal; uniform ridge matches proximity-weighted ridge (`Spearman >= 0.985`) |
 | Target models and linear reference report | `docs/TARGET_MODELS_REPORT.md` | done (accuracy per seed, logistic-regression comparison, datasets) |
 | Local linearity check report | `docs/LOCAL_LINEARITY_REPORT.md` | done (3 ResNet seeds, 5 sigmas) |
+| Exact feature selection (RQ2) | [Analysis and reproduction](docs/EXACT_SUBSETS.md), [script](scripts/analyze_exact_subsets.py) | Evaluated all 1,024 subsets per input on MAGIC and Covertype across three ResNet seeds. Compared the best subset at each size with the best single feature ranking. |
 | Unified final synthesis report | `report/FINAL_REPORT.md` | done (answers RQ1–RQ6 and proposal success criteria across all stages) |
 | Remaining / optional items | | Optional TabM secondary target, target hyperparameter tuning (skipped D9), and group sign-off on D16/D33/D41 |
 
