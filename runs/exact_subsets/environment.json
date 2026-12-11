@@ -1,0 +1,11 @@
+{
+  "timestamp_utc": "2026-12-11T20:44:56+00:00",
+  "python": "3.13.5",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "torch": "2.15.0",
+  "numpy": "2.5.5",
+  "sklearn": "1.10.0",
+  "git_commit": "2e35063",
+  "git_dirty": true
+}
