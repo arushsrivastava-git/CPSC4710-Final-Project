@@ -44,6 +44,15 @@ def fid_curves(model, x0: np.ndarray, attribution: np.ndarray, baseline: np.ndar
     return s * (f0 - _f(model, X_rem, device)), s * (f0 - _f(model, X_keep, device))
 
 
+def absolute_sufficiency_error(fid_minus: np.ndarray) -> np.ndarray:
+    """Per-subset logit error |f(x) - f(x_keep)|, regardless of prediction sign.
+
+    Apply before averaging over sizes. With fid_curves, average the interior
+    entries [1:-1] to exclude the empty and full sets.
+    """
+    return np.abs(fid_minus)
+
+
 def fid_summary(fid_plus: np.ndarray, fid_minus: np.ndarray, total_effect: float, eps: float = 1e-3) -> dict:
     """Area-under-curve summaries over k = 1..d-1 (raw and normalized by ``total_effect``)."""
     p, m = fid_plus[1:-1].mean(), fid_minus[1:-1].mean()
