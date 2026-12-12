@@ -35,17 +35,26 @@ SEEDS = (0, 1, 2)
 DIRECTION = np.array([1, -1])
 
 
-def load_attributions(dataset):
-    with np.load(RUNS / "baselines/attributions.npz") as base, np.load(
-        RUNS / "surrogate_explainers/attributions.npz"
-    ) as surrogate:
+def load_attributions(dataset, seed=0):
+    run = "baselines" if seed == 0 else f"baselines_seed{seed}"
+    with np.load(RUNS / run / "attributions.npz") as base:
         points = base[f"{dataset}/points"]
-        np.testing.assert_array_equal(points, surrogate[f"{dataset}/points"])
-        vectors = {}
-        for method in METHODS:
-            archive = surrogate if method in ("v0_ig", "v1_ig") else base
-            vectors[method] = archive[f"{dataset}/{method}"]
-        return points, vectors
+        vectors = {m: base[f"{dataset}/{m}"] for m in ("lime_linear@0.5", "ig")}
+    if seed == 0:
+        with np.load(RUNS / "surrogate_explainers/attributions.npz") as surrogate:
+            np.testing.assert_array_equal(points, surrogate[f"{dataset}/points"])
+            for method in ("v0_ig", "v1_ig"):
+                vectors[method] = surrogate[f"{dataset}/{method}"]
+    return points, vectors
+
+
+def verified_target(target, seed, data):
+    model, checkpoint = load_checkpoint(target / f"seed_{seed}/model.pt")
+    np.testing.assert_array_equal(checkpoint["idx_test"], data.idx_test)
+    np.testing.assert_array_equal(checkpoint["feature_names"], data.feature_names)
+    np.testing.assert_allclose(checkpoint["scaler_mean"], data.scaler.mean)
+    np.testing.assert_allclose(checkpoint["scaler_std"], data.scaler.std)
+    return model
 
 
 def analyze_dataset(dataset, archived):
@@ -66,11 +75,7 @@ def analyze_dataset(dataset, archived):
 
     bounds, gaps, curves = [], [], []
     for seed_idx, seed in enumerate(SEEDS):
-        model, checkpoint = load_checkpoint(target / f"seed_{seed}/model.pt")
-        np.testing.assert_array_equal(checkpoint["idx_test"], data.idx_test)
-        np.testing.assert_array_equal(checkpoint["feature_names"], data.feature_names)
-        np.testing.assert_allclose(checkpoint["scaler_mean"], data.scaler.mean)
-        np.testing.assert_allclose(checkpoint["scaler_std"], data.scaler.std)
+        model = verified_target(target, seed, data)
         for i, point in enumerate(points):
             scores, sign = grid.evaluate(model, data.X_test[point])
             by_size, best_order = grid.bounds(scores)

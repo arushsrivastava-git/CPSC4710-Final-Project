@@ -25,11 +25,20 @@ class SubsetGrid:
             rows, features = np.nonzero(self.masks[level])
             self.parents.append((level[rows] ^ self.bits[features]).reshape(-1, k))
 
-    def evaluate(self, model, x: np.ndarray) -> tuple[np.ndarray, float]:
-        """Return [fid+, -fid-] per subset (larger is better), plus prediction sign."""
+    def logits(self, model, x: np.ndarray) -> np.ndarray:
+        """Target logit of every retained subset, indexed by its bit mask."""
         if x.shape != (self.d,):
             raise ValueError("Point dimension does not match the subset grid")
-        logits = _f(model, np.where(self.masks, x, 0.0))
+        return _f(model, np.where(self.masks, x, 0.0))
+
+    def evaluate(self, model, x: np.ndarray) -> tuple[np.ndarray, float]:
+        """Return [fid+, -fid-] per subset (larger is better), plus prediction sign."""
+        return self.scores_from_logits(self.logits(model, x))
+
+    def scores_from_logits(self, logits: np.ndarray) -> tuple[np.ndarray, float]:
+        """Reuse the same forward batch for attribution and both signed metrics."""
+        if logits.shape != (len(self.masks),):
+            raise ValueError("Expected one logit per subset")
         sign = 1.0 if logits[-1] >= 0 else -1.0
         drop = sign * (logits[-1] - logits)
         # Complement of mask i is 2**d - 1 - i. A reversed lookup scores removal.
@@ -40,7 +49,7 @@ class SubsetGrid:
 
         Every feature ranking traces a nested chain of subsets. For each subset,
         extend the best chain ending at any of its immediate predecessors. Exclude
-        empty/full endpoints, as in fid_summary. The two objectives are independent.
+        empty/full endpoints, as in fid_summary. Optimize each column independently.
         """
         best_sum = np.zeros_like(scores)
         best_by_size = []
