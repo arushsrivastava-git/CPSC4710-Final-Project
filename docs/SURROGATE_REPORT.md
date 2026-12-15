@@ -146,9 +146,9 @@ for 8 tasks, and the same variant's seconds per epoch differ by up to 20x betwee
 ## 9. Reproduction
 
 ```bash
-.venv/bin/python scripts/run_surrogate_ablation.py --config configs/surrogates_final_ck0.yaml   # also ck1, ck2; saves the models for ck0
-.venv/bin/python scripts/run_surrogate_ablation.py --config configs/surrogates_timing_clean.yaml  # clean cost timing
-.venv/bin/python scripts/analyze_surrogates.py --runs surrogates_final_ck0 surrogates_final_ck1 surrogates_final_ck2 --timing_run surrogates_timing_clean
+python scripts/run_surrogate_ablation.py --config configs/surrogates_final_ck0.yaml   # also ck1, ck2; saves the models for ck0
+python scripts/run_surrogate_ablation.py --config configs/surrogates_timing_clean.yaml  # clean cost timing
+python scripts/analyze_surrogates.py --runs surrogates_final_ck0 surrogates_final_ck1 surrogates_final_ck2 --timing_run surrogates_timing_clean
 ```
 
 Tuning history (what was tried, what was frozen, why): V0 in `docs/SURROGATE_V0.md`; V1 to V3 in `docs/SURROGATE_V1_V3.md`; every choice in

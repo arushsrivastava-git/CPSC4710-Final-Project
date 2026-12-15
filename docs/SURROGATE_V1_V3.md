@@ -20,12 +20,12 @@ the training samples of `||G_f||^2`.
 | variant | loss | normalization |
 |---|---|---|
 | **V0** | `L_out = mean (g_hat - f_hat)^2` | output in standardized-logit units (1 - R^2 scale) |
-| **V1** Sobolev | `L_out + lam * mean ||G_g - G_f||^2 / S2` | gradient term relative to the teacher's gradient energy, so `lam = 1` weighs both terms as fractions of teacher variance (README 5.6 normalization) |
+| **V1** Sobolev | `L_out + lam * mean ||G_g - G_f||^2 / S2` | gradient term relative to the teacher's gradient energy, so `lam = 1` weighs both terms as fractions of teacher variance (docs/PROJECT_PLAN.md 5.6 normalization) |
 | **V2** cosine | `L_out + lam * mean (1 - cos(G_g, G_f))` | scale-free by construction (ignores gradient magnitude) |
 | **V3** distribution matching | `V1 loss + mu * MMD^2(sigmoid(g), sigmoid(f))` | biased (V-statistic) MMD^2 between the mini-batch of surrogate and teacher **predicted probabilities**, Gaussian kernel mixture with bandwidths {0.05, 0.1, 0.2, 0.5} |
 
-V3 was an open decision in the README (section 11). **Choice made here (needs group agreement):** the
-distribution term compares predicted-probability distributions over the neighborhood with MMD, as the README
+V3 was an open decision in the plan (docs/PROJECT_PLAN.md, section 11). **Choice made here (needs group agreement):** the
+distribution term compares predicted-probability distributions over the neighborhood with MMD, as the plan
 suggests, and sits on top of V1 (the Sobolev loss), not V2. Reason for MMD on probabilities: it targets the
 class-probability distribution the logit-space terms do not see directly, and it is cheap on a mini-batch.
 Reason for building on V1: fixed a priori so the V3 effect is "V1 plus the distribution term". A caveat that
@@ -35,7 +35,7 @@ may add little.
 Early stopping and LR scheduling use the **same composite loss** on the 1,000 held-out early-stopping
 samples (V0: output MSE, as before), so Sobolev variants are stopped on gradient agreement too.
 No gradient clipping and no lambda ramp are used (the teacher gradients are exact autograd values); this
-README suggestion is not needed unless training is unstable, which will be reported if it is.
+plan's suggestion is not needed unless training is unstable, which will be reported if it is.
 
 ## 2. Selection rule (pre-registered)
 

@@ -1,6 +1,6 @@
 """Compare saved explanations to exhaustive target-model feature selection.
 
-Run from the project root with .venv/bin/python scripts/analyze_exact_subsets.py.
+Run from the project root with python scripts/analyze_exact_subsets.py.
 Only seed 0 has archived V0/V1 attribution vectors. All three have paired AUCs.
 """
 from __future__ import annotations

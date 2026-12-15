@@ -61,7 +61,10 @@ def _subsample(X, y, max_samples, seed):
 
 def _need(path: Path, hint: str):
     if not path.exists():
-        raise FileNotFoundError(f"{path} not found. {hint} (see docs/DATA.md). No automatic download is performed.")
+        raise FileNotFoundError(
+            f"{path} not found. Run `python scripts/download_data.py` once, or {hint[0].lower() + hint[1:]} "
+            "(see docs/DATA.md). Loading never downloads anything by itself."
+        )
 
 
 def load_raw(
@@ -99,11 +102,7 @@ def load_raw(
         return d.data.astype(np.float64), y, list(d.feature_names)
     if name == "spambase":
         path = Path(data_dir or PROJECT_ROOT / "data") / "spambase.data"
-        if not path.exists():
-            raise FileNotFoundError(
-                f"{path} not found. Download {SPAMBASE_URL} and place it there "
-                "(see docs/DATA.md). No automatic download is performed."
-            )
+        _need(path, f"Download {SPAMBASE_URL} and place it there")
         arr = np.loadtxt(path, delimiter=",")
         assert arr.shape[1] == 58, f"expected 58 columns, got {arr.shape[1]}"
         return arr[:, :57].astype(np.float64), arr[:, 57].astype(np.int64), list(SPAMBASE_FEATURES)

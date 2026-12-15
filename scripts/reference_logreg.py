@@ -5,7 +5,7 @@ task is close to linear and a linear surrogate may already explain the target we
 complexity check in the README). This is a *global* comparison only; the local check
 (linear surrogate vs. target in a neighborhood) comes with the baselines.
 
-Usage: .venv/bin/python scripts/reference_logreg.py
+Usage: python scripts/reference_logreg.py
 Writes runs/reference_logreg/results.json and appends to docs/EXPERIMENT_LOG.md notes manually.
 """
 import sys

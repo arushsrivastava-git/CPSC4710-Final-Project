@@ -1,7 +1,7 @@
 """Train the target model over several seeds and store checkpoints + a full run record.
 
 Usage:
-    .venv/bin/python scripts/train_target.py --config configs/target_breast_cancer_resnet.yaml
+    python scripts/train_target.py --config configs/target_breast_cancer_resnet.yaml
 
 Output directory ``runs/<run_name>/`` (all of it is small and committed to git):
     config.yaml        resolved config (what was run)
@@ -12,7 +12,8 @@ Output directory ``runs/<run_name>/`` (all of it is small and committed to git):
     seed_<k>/history.csv       per-epoch train/val loss
     seed_<k>/metrics.json      accuracy/AUC/log-loss on train/val/test + training info
     summary.json / summary.md  mean +- std over seeds (paste-ready for the report)
-And one line is appended to docs/EXPERIMENT_LOG.md.
+And one line is appended to docs/EXPERIMENT_LOG.md (pass ``--no-log`` to skip this, e.g. when
+re-running only to check reproducibility; ``reproduce.sh`` does).
 """
 from __future__ import annotations
 
@@ -40,6 +41,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
     ap.add_argument("--device", default=None, help="override config device (cpu|mps)")
+    ap.add_argument("--no-log", action="store_true", help="do not append a row to docs/EXPERIMENT_LOG.md")
     args = ap.parse_args()
 
     cfg = load_config(args.config)
@@ -106,15 +108,16 @@ def main():
                f"· mean train time/seed: {df['train_seconds'].mean():.1f}s"]
     (out / "summary.md").write_text("\n".join(md) + "\n")
 
-    with open(LOG, "a") as f:
+    if not args.no_log:
         t = agg
-        f.write(
-            f"| {datetime.now():%Y-%m-%d %H:%M} | `{cfg['run_name']}` | `{chash}` | "
-            f"`{env['git_commit']}{'*' if env['git_dirty'] else ''}` | {len(df)} | "
-            f"{t['test_accuracy']['mean']:.4f} ± {t['test_accuracy']['std']:.4f} | "
-            f"{t['test_auc']['mean']:.4f} ± {t['test_auc']['std']:.4f} | "
-            f"train target ({data.name}); see runs/{cfg['run_name']}/ |\n"
-        )
+        with open(LOG, "a") as f:
+            f.write(
+                f"| {datetime.now():%Y-%m-%d %H:%M} | `{cfg['run_name']}` | `{chash}` | "
+                f"`{env['git_commit']}{'*' if env['git_dirty'] else ''}` | {len(df)} | "
+                f"{t['test_accuracy']['mean']:.4f} ± {t['test_accuracy']['std']:.4f} | "
+                f"{t['test_auc']['mean']:.4f} ± {t['test_auc']['std']:.4f} | "
+                f"train target ({data.name}); see runs/{cfg['run_name']}/ |\n"
+            )
     print(f"[done] wrote {out}")
 
 

@@ -19,7 +19,7 @@ for the final evaluation are never touched; `points_from: test` is for the final
 
 No explainer (IG, SmoothGrad, ...) and no fid+/fid- is run here.
 
-Usage: .venv/bin/python scripts/run_surrogate_ablation.py --config configs/surrogate_ablation_stage1.yaml
+Usage: python scripts/run_surrogate_ablation.py --config configs/surrogate_ablation_stage1.yaml
 Outputs in runs/<run_name>/: config.yaml, environment.json, per_point.csv
 """
 from __future__ import annotations

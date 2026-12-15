@@ -11,7 +11,7 @@ Writes:
   report/figures/option2_fig1_multiseed.png
 
 Usage:
-    .venv/bin/python scripts/run_multiseed_explainers.py
+    python scripts/run_multiseed_explainers.py
 """
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 """Exact Baseline Shapley and absolute sufficiency on the two ten-feature datasets.
 
-Run .venv/bin/python scripts/analyze_shapley.py from the repository root.
+Run python scripts/analyze_shapley.py from the repository root.
 """
 from __future__ import annotations
 

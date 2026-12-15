@@ -7,7 +7,7 @@ Part B (25 pts per dataset across all 4 datasets, seed-0 ResNet):
   official `lime` package (`LimeTabularExplainer`).
 
 Usage:
-    .venv/bin/python scripts/run_sigma_size_and_lime.py
+    python scripts/run_sigma_size_and_lime.py
 """
 from __future__ import annotations
 

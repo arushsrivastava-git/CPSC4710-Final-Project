@@ -8,5 +8,7 @@ __pycache__/
 data/*
 !data/.gitkeep
 
-# saved per-point surrogates (large; share via drive/zip, regenerate with scripts/run_surrogate_ablation.py)
+# saved per-point surrogates (326 MB): rebuilt from code with ./reproduce.sh surrogates0
 artifacts/
+*.zip
+*.part

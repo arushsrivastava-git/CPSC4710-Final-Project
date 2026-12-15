@@ -101,8 +101,8 @@ For the following three metrics all five methods can be compared across all thre
 Use the existing setup and two UCI downloads from [`EXACT_SUBSETS.md`](EXACT_SUBSETS.md#5-reproduction). From the repository root, run:
 
 ```bash
-.venv/bin/python -m pytest -q tests/test_exact_subsets.py tests/test_shapley.py
-.venv/bin/python scripts/analyze_shapley.py
+python -m pytest -q tests/test_exact_subsets.py tests/test_shapley.py
+python scripts/analyze_shapley.py
 ```
 
 The runner ([`scripts/analyze_shapley.py`](../scripts/analyze_shapley.py)) checks the splits, feature order, scaling, point IDs and archived metrics. Its per-input results ([`runs/shapley/per_point.csv`](../runs/shapley/per_point.csv)) contain methods with available vectors. The attribution table ([`runs/shapley/attributions.csv`](../runs/shapley/attributions.csv)) gives each Shapley vector in dataset feature order ([`src/data/datasets.py`](../src/data/datasets.py)) and the full-minus-empty logit. The tests ([`tests/test_shapley.py`](../tests/test_shapley.py)) check Shapley against all permutations on a small problem, verify interaction sharing, and compare the absolute-error optimum with brute-force search. Run environment: [`runs/shapley/environment.json`](../runs/shapley/environment.json).

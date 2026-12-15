@@ -76,12 +76,11 @@ For each input and target seed, every one of the 1,024 subsets of ten features i
 From the repository root, install [`requirements.txt`](../requirements.txt) in a Python virtual environment and place the two UCI data files ([`DATA.md`](DATA.md)) in `data/`. The run uses the committed ResNet checkpoints, baseline and surrogate attribution archives, and multi-seed scores, and requires no surrogate training.
 
 ```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-curl -L --fail https://archive.ics.uci.edu/ml/machine-learning-databases/magic/magic04.data -o data/magic04.data
-curl -L --fail https://archive.ics.uci.edu/ml/machine-learning-databases/covtype/covtype.data.gz -o data/covtype.data.gz
-.venv/bin/python -m pytest -q tests/test_exact_subsets.py
-.venv/bin/python scripts/analyze_exact_subsets.py
+python3 -m venv .venv && source .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/download_data.py
+python -m pytest -q tests/test_exact_subsets.py
+python scripts/analyze_exact_subsets.py
 ```
 
 The runner ([`scripts/analyze_exact_subsets.py`](../scripts/analyze_exact_subsets.py)) regenerates the tables and figure linked above and records the environment in [`runs/exact_subsets/environment.json`](../runs/exact_subsets/environment.json). The tests ([`tests/test_exact_subsets.py`](../tests/test_exact_subsets.py)) compare the optimizer ([`src/metrics/exact_subsets.py`](../src/metrics/exact_subsets.py)) with all 24 rankings of a four-feature interaction model and include a case where the best singleton and pair are disjoint.

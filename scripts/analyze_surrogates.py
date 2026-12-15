@@ -4,7 +4,7 @@ Reads the per-point results of the final runs (scripts/run_surrogate_ablation.py
 on the TEST points) and writes report/tables/surrogate_*.{csv,md} and report/figures/surrogate_*.png.
 
 Configs expected in each run: linear (LIME-style ridge), v0, v1, v2, v3.
-Usage: .venv/bin/python scripts/analyze_surrogates.py --runs surrogates_final_ck0 surrogates_final_ck1 surrogates_final_ck2
+Usage: python scripts/analyze_surrogates.py --runs surrogates_final_ck0 surrogates_final_ck1 surrogates_final_ck2
 """
 from __future__ import annotations
 

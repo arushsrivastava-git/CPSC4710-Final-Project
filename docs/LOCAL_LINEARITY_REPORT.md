@@ -2,7 +2,7 @@
 
 The project's premise is that a LIME-style **linear** surrogate is too simple for a complex target, so a nonlinear one could do better.
 This check tests that premise directly, before any nonlinear surrogate was built: inside Gaussian neighborhoods of test points, how well does a
-linear model reproduce each trained ResNet's logit and input gradient? (README step 17; D14, D20, D21, D30.)
+linear model reproduce each trained ResNet's logit and input gradient? (docs/PROJECT_PLAN.md step 17; D14, D20, D21, D30.)
 Code: `scripts/local_linearity_check.py`. Runs: `runs/local_linearity_check/` (ResNet seed 0), `..._seed1/`, `..._seed2/`, each with `summary.md`, `per_point.csv`, `local_linearity.png`.
 Configs: `configs/local_linearity_check{,_seed1,_seed2}.yaml`.
 
@@ -101,5 +101,5 @@ The seed-to-seed spread is small relative to the gap between dataset groups. **T
 ## 7. Reproduction
 
 ```bash
-.venv/bin/python scripts/local_linearity_check.py --config configs/local_linearity_check.yaml          # seed 0; also _seed1, _seed2
+python scripts/local_linearity_check.py --config configs/local_linearity_check.yaml          # seed 0; also _seed1, _seed2
 ```

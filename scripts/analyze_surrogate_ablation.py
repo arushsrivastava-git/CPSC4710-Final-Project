@@ -7,7 +7,7 @@ Selection rule (fixed in docs/SURROGATE_V0.md section 2 before the runs):
   then equally over datasets. Configs within `--tie` (0.002) of the best score are tied; ties are
   broken by higher mean R^2, then fewer parameters.
 
-Usage: .venv/bin/python scripts/analyze_surrogate_ablation.py --run surrogate_v0_ablation_stage1 [--ref default]
+Usage: python scripts/analyze_surrogate_ablation.py --run surrogate_v0_ablation_stage1 [--ref default]
 """
 from __future__ import annotations
 

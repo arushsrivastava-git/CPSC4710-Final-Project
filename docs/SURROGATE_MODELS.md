@@ -79,7 +79,7 @@ Per-point fidelity numbers (R^2, gradient cosine, path and wide-cloud versions, 
 
 ```bash
 # everything saved here (took 19 h of wall time under heavy machine load; see the cost table in the report for per-fit cost on an idle core):
-.venv/bin/python scripts/run_surrogate_ablation.py --config configs/surrogates_final_ck0.yaml
+python scripts/run_surrogate_ablation.py --config configs/surrogates_final_ck0.yaml
 ```
 
 Edit a copy of that config to change `checkpoint_seed`, `sigmas`, `n_points`, `rng_seed` or `save_models_dir`. Do **not** edit the frozen
@@ -88,6 +88,10 @@ model matches the saved one up to floating-point differences between machines. T
 
 ## 7. Sharing the files
 
-`artifacts/` is git-ignored (326 MB). Share it as a zip (`zip -r surrogates.zip artifacts/surrogates`) via a drive, then unzip in the repo
-root so the path `artifacts/surrogates/...` exists; no code change is needed (`DEFAULT_ROOT` points there; pass `root=` to use another folder).
+`artifacts/` is git-ignored (326 MB). The ResNet-seed-0 models (all four datasets, V0-V3, 1,544 files) are rebuilt from code with
+`./reproduce.sh surrogates0` (same frozen configs and seeds; about an hour on an 8-10-core laptop), which writes them under
+`artifacts/surrogates/...`. No code change is needed
+(`DEFAULT_ROOT` points there; pass `root=` to use another folder). The ResNet-seed-1/2 V0/V1 models used by
+`scripts/run_multiseed_explainers.py` are re-created by `./reproduce.sh surrogates`
+(`configs/surrogates_nonlinear_ck{1,2}.yaml`).
 Everything in it can be regenerated from the repo, so losing it is an inconvenience, not a loss.

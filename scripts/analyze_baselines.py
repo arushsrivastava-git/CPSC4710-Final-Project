@@ -5,7 +5,7 @@ Reads  runs/baselines/ (per_point.csv, attributions.npz), runs/baselines_seed{1,
 Writes report/figures/*.png and report/tables/*.{md,csv}; scripts/build_report.py then assembles
 report/BASELINE_REPORT.md from them, so every number in the report comes from this script.
 
-Usage: .venv/bin/python scripts/analyze_baselines.py --config configs/baseline_analysis.yaml
+Usage: python scripts/analyze_baselines.py --config configs/baseline_analysis.yaml
 """
 from __future__ import annotations
 

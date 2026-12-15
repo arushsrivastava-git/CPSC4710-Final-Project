@@ -10,7 +10,7 @@ Writes:
   report/figures/surrogate_exp_fig*.png
 
 Usage:
-  .venv/bin/python scripts/analyze_surrogate_explainers.py --config configs/surrogate_explainers.yaml
+  python scripts/analyze_surrogate_explainers.py --config configs/surrogate_explainers.yaml
 """
 from __future__ import annotations
 

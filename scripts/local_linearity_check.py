@@ -10,7 +10,7 @@ For every dataset, a sample of test points, and every sigma:
 Low R^2 / low cosine = the target is locally nonlinear = a linear surrogate has room to fail
 = the project's premise holds for that dataset and sigma.
 
-Usage: .venv/bin/python scripts/local_linearity_check.py --config configs/local_linearity_check.yaml
+Usage: python scripts/local_linearity_check.py --config configs/local_linearity_check.yaml
 Outputs in runs/<run_name>/: config.yaml, environment.json, per_point.csv, summary.csv,
 summary.md, local_linearity.png.
 """

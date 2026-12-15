@@ -11,7 +11,7 @@ Methods, per test point:
 Also records IG completeness error and the Spearman rank agreement of every method's |attribution|
 with IG's. Attributions are saved so later stages can reuse them.
 
-Usage: .venv/bin/python scripts/run_baselines.py --config configs/baselines.yaml
+Usage: python scripts/run_baselines.py --config configs/baselines.yaml
 Outputs in runs/<run_name>/: config.yaml, environment.json, per_point.csv, attributions.npz,
 summary.csv, summary.md.
 """

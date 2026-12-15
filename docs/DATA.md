@@ -1,6 +1,11 @@
 # Data
 
-Both datasets are tabular binary classification. Code: `src/data/datasets.py`.
+All four datasets are tabular binary classification. Code: `src/data/datasets.py`.
+
+**Getting the files:** `python scripts/download_data.py` downloads Spambase, MAGIC and Covertype
+from the UCI URLs below into `data/` (git-ignored) and checks the SHA-256 sums listed here;
+`python scripts/download_data.py --check` only verifies. Breast Cancer needs no download. The
+loaders never download anything themselves.
 
 ## Breast Cancer Wisconsin (Diagnostic)
 - Source: bundled with scikit-learn (`load_breast_cancer`), so no download is needed.
@@ -65,4 +70,4 @@ Spambase split with `split_seed=0`: 3,220 train / 690 val / 691 test (about 39.4
 - The Breast Cancer test set has only 86 samples, so one error is about 1.2 accuracy points.
   Report confidence intervals and avoid over-reading small accuracy differences.
 - The EDA from the proposal (class balance, distributions, correlations, near-duplicate feature
-  pairs) is **not done yet** (plan step 6).
+  pairs) is in `docs/EDA_REPORT.md` (`scripts/run_eda.py`).

@@ -1,10 +1,14 @@
-# Core (versions the project was developed against; see docs/ENVIRONMENT.md)
-torch>=2.11
-numpy>=2.4
-pandas>=3.0
-scikit-learn>=1.8
-scipy>=1.17
-pyyaml
-tqdm
-matplotlib
-pytest
+# Exact versions for reproducing the results. Python 3.11 is recommended (3.11 to 3.13 work).
+# These pins were installed from scratch and the test suite plus the scripted analyses were re-run
+# with them (see docs/ENVIRONMENT.md). On Linux without a GPU, add
+#   --extra-index-url https://download.pytorch.org/whl/cpu
+# to `pip install` to get the small CPU-only PyTorch wheel instead of the CUDA one.
+torch==2.15.0
+numpy==2.4.6
+pandas==3.0.6
+scikit-learn==1.9.1
+scipy==1.17.1
+matplotlib==3.10.9
+pyyaml==6.0.5
+lime==0.2.0.1     # only used by scripts/run_sigma_size_and_lime.py (cross-check against the official LIME package)
+pytest==9.0.3

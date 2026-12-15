@@ -36,7 +36,7 @@ Full provenance (sources, checksums, label conventions, preprocessing) is in `do
 | Stopping | early stopping on validation loss, patience 30, best weights restored (D10) |
 | Seeds | 0, 1, 2 (different initialization and batch order; same data split) |
 | Hardware | CPU (D12); 0.5 s to 41 s per model (table below) |
-| Tuning | **none.** Architecture and optimizer were fixed in advance and not searched (D9, D11); the README's hyperparameter-search step was skipped |
+| Tuning | **none.** Architecture and optimizer were fixed in advance and not searched (D9, D11); the plan's hyperparameter-search step (docs/PROJECT_PLAN.md) was skipped |
 
 ## 3. Accuracy of the trained targets (test split)
 
@@ -97,8 +97,8 @@ A logistic regression fit on the same splits and preprocessing (`scripts/referen
 ## 6. Reproduction
 
 ```bash
-.venv/bin/python scripts/train_target.py --config configs/target_magic_resnet.yaml     # also the other three configs
-.venv/bin/python scripts/reference_logreg.py                                            # writes runs/reference_logreg/results.json
+python scripts/train_target.py --config configs/target_magic_resnet.yaml     # also the other three configs
+python scripts/reference_logreg.py                                            # writes runs/reference_logreg/results.json
 ```
 
 Each run directory holds `config.yaml`, `environment.json` (versions, git commit, config hash), `history.csv` (per-epoch losses), `metrics.json`
@@ -109,7 +109,7 @@ and `model.pt` for every seed, plus a paste-ready `summary.md`.
 1. **No EDA.** Class balance by split is reported above; feature distributions, correlations and near-duplicate feature pairs have not been analyzed.
    The correlated-feature question (RQ5) depends on this and has no data yet. Plan step 6 is open.
 2. **No hyperparameter search** for the targets (D9). A tuned or larger ResNet could change accuracies and how nonlinear the models are locally.
-3. **Other targets are not trained:** TabM and the plain MLP reference (README: "not done"). Claims about how the surrogate advantage scales with target complexity (RQ3/RQ4) need them.
+3. **Other targets are not trained:** TabM and the plain MLP reference (not done when this report was written; a small plain MLP was later trained for the architecture contrast in `docs/OPTION2_REPORT.md`). Claims about how the surrogate advantage scales with target complexity (RQ3/RQ4) need them.
 4. **Three seeds only**, with the same data split; variation due to the split is not measured.
 5. **The datasets differ from the proposal** (two added, Covertype derived and subsampled): needs group agreement (D16).
 6. **Breast Cancer's test set is tiny** (86 rows): accuracy comparisons there are not reliable to better than about 2 to 3 points.

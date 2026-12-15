@@ -35,7 +35,7 @@ A Tabular ResNet (Gorishniy et al. 2021, re-implemented in PyTorch; 4 residual b
 | MAGIC | **added**, nonlinear | 2,853 | 87.62% ± 0.25 | 0.932 | 78.41% |
 | Covertype (binary, 10 continuous features, 20k subsample) | **added**, nonlinear | 3,000 | 85.52% ± 0.72 | 0.930 | 76.03% |
 
-MAGIC and Covertype were added because the proposal's two datasets turned out to be nearly linear locally. The reasoning and evidence are in README §4.1. **That change has not been agreed with the other project members yet.**
+MAGIC and Covertype were added because the proposal's two datasets turned out to be nearly linear locally. The reasoning and evidence are in docs/PROJECT_PLAN.md §4.1. **That change has not been agreed with the other project members yet.**
 
 ### 2.2 Methods compared
 
@@ -255,7 +255,7 @@ Near-duplicate features (|r| ≥ 0.9 in the training data) can split attribution
 4. **Evaluate over several trained ResNets** (at least the three we have), and report within-model paired differences, since the between-model variation is larger than the method differences.
 5. **Report input-free agreement.** Any attribution that includes (x − x′) is partly a ranking by |x|; the untrained-network control makes this visible.
 6. **Tell the truth about the reference.** "IG on the target" is not ground truth: it has infidelity of 7–11 on the nonlinear datasets (far from 0). The nonlinear surrogate could beat it on infidelity or sensitivity without beating it on fid⁺/fid⁻, and the report should say which metric a claim is about.
-7. **Time the Sobolev surrogate before scaling up.** The baselines took about 25 seconds per dataset per seed on the laptop; Sobolev training per test point is the expensive part (README §10). Decide laptop vs. HPC after timing one run.
+7. **Time the Sobolev surrogate before scaling up.** The baselines took about 25 seconds per dataset per seed on the laptop; Sobolev training per test point is the expensive part (docs/PROJECT_PLAN.md §10). Decide laptop vs. HPC after timing one run.
 
 ### Limitations
 
@@ -277,11 +277,11 @@ Near-duplicate features (|r| ≥ 0.9 in the training data) can split attribution
 Commands (from the repository root, using the project's virtual environment):
 
 ```bash
-.venv/bin/python scripts/train_target.py --config configs/target_<dataset>_resnet.yaml   # four datasets
-.venv/bin/python scripts/local_linearity_check.py --config configs/local_linearity_check.yaml   # also _seed1, _seed2
-.venv/bin/python scripts/run_baselines.py --config configs/baselines.yaml                       # also baselines_seed1, _seed2
-.venv/bin/python scripts/analyze_baselines.py --config configs/baseline_analysis.yaml
-.venv/bin/python scripts/build_report.py
+python scripts/train_target.py --config configs/target_<dataset>_resnet.yaml   # four datasets
+python scripts/local_linearity_check.py --config configs/local_linearity_check.yaml   # also _seed1, _seed2
+python scripts/run_baselines.py --config configs/baselines.yaml                       # also baselines_seed1, _seed2
+python scripts/analyze_baselines.py --config configs/baseline_analysis.yaml
+python scripts/build_report.py
 ```
 
 Every table and figure in this report is produced by `scripts/analyze_baselines.py` (tables in `report/tables/`, figures in `report/figures/`, parameters and example points in `report/analysis_record.json`). Design decisions are in `docs/DESIGN_DECISIONS.md` (D1–D33) and the run history in `docs/EXPERIMENT_LOG.md`. The analysis ran in about 85 seconds on an Apple M4.

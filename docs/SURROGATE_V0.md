@@ -15,7 +15,7 @@ Code: `src/surrogates/mlp.py` (model, training, fidelity metrics), `scripts/run_
 |---|---|---|
 | Target | seed-0 Tabular ResNet of each of the 4 datasets | same checkpoints as the baselines |
 | Neighborhood | `z = x0 + sigma * eps`, `eps ~ N(0, I)`, **sigma = 0.5** (standardized units) | the larger of the two sigmas used for the LIME-style baseline; same sampler as everything else |
-| Samples per point | 4,000 train + 1,000 early-stopping = **5,000 teacher queries** (same budget as the linear baseline), plus 5,000 independent held-out samples for scoring | fair budget (README section 10); fidelity never measured on data used for fitting or stopping |
+| Samples per point | 4,000 train + 1,000 early-stopping = **5,000 teacher queries** (same budget as the linear baseline), plus 5,000 independent held-out samples for scoring | fair budget (docs/PROJECT_PLAN.md section 10); fidelity never measured on data used for fitting or stopping |
 | Teacher gradients | computed on the held-out samples only, for scoring | V0 does not train on gradients |
 | Input/output handling | network sees `(z - x0)/sigma`; output standardized by train mean/std of `f`; both are fixed affine maps inside the module | well-conditioned for every dataset and sigma; `grad g` w.r.t. `z` stays exact (unit-tested) |
 | Optimizer | AdamW, batch 256, ReduceLROnPlateau (factor 0.5, patience 10), early stopping (patience 30) on held-out-slice MSE, best weights restored | standard; not ablated |
@@ -44,7 +44,7 @@ from the IG reference `x' = 0` to `x0` (where IG would later query the surrogate
    is not an artifact of the points or the checkpoint. The final surrogate is frozen in
    `configs/surrogate_v0.yaml`; only then is it scored once on the test points.
 
-Ablation axes (README section 5.5): depth, width, activation, dropout, weight decay; additionally
+Ablation axes (docs/PROJECT_PLAN.md section 5.5): depth, width, activation, dropout, weight decay; additionally
 learning rate and the epoch cap (stage 1 showed the default hit the cap of 300 epochs on some points).
 The sample budget `n` and sigma are deliberately **not** tuned here: `n` is fixed by the fair-budget
 rule and sigma is an experimental factor of the main study, not a surrogate hyperparameter.

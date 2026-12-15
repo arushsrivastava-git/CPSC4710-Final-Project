@@ -5,7 +5,7 @@ Tests:
   2) On a small plain MLP target, does LIME-linear fit much better (RQ3 target-complexity scaling)?
 
 Usage:
-    .venv/bin/python scripts/run_target_arch_contrast.py
+    python scripts/run_target_arch_contrast.py
 """
 from __future__ import annotations
 

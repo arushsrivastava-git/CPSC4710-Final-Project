@@ -1,7 +1,7 @@
 """Run gradient explainers on the saved V0-V3 surrogates and score fid+/fid- against the target ResNet.
 
 Usage:
-    .venv/bin/python scripts/run_surrogate_explainers.py --config configs/surrogate_explainers.yaml
+    python scripts/run_surrogate_explainers.py --config configs/surrogate_explainers.yaml
 
 Outputs in runs/<run_name>/:
     config.yaml, environment.json, per_point.csv, attributions.npz, summary.csv, summary.md

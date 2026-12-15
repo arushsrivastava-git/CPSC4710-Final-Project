@@ -4,7 +4,7 @@ Computes class balance across splits, raw feature distributions/skewness, Spamba
 validation (Decision D8), training-set correlation matrices, and near-duplicate feature pairs.
 
 Usage:
-    .venv/bin/python scripts/run_eda.py
+    python scripts/run_eda.py
 """
 from __future__ import annotations
 

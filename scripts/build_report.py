@@ -4,7 +4,7 @@
 selection of the correlated-feature table; ``{{runs_table}}`` by the run directories with their
 config hashes and git commits (read from each run's environment.json).
 
-Usage: .venv/bin/python scripts/build_report.py
+Usage: python scripts/build_report.py
 """
 import json
 import re

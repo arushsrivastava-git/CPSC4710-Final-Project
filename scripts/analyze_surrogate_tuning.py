@@ -7,7 +7,7 @@ For every gradient-aware variant (v1, v2, v3) present in the run:
   winner    = tied config with the highest R^2, then the shortest training time
 Writes into runs/<run>/: summary.csv, summary.md, by_dataset.md, paired_vs_ref.md/.csv, tuning.png.
 
-Usage: .venv/bin/python scripts/analyze_surrogate_tuning.py --run surrogate_tune_stage1 [--ref v0]
+Usage: python scripts/analyze_surrogate_tuning.py --run surrogate_tune_stage1 [--ref v0]
 """
 from __future__ import annotations
 

@@ -11,7 +11,7 @@ Part B (20 Covertype test points: 10 worst path_gcos + 10 stratified across path
   agreement gap relative to Direct IG.
 
 Usage:
-    .venv/bin/python scripts/test_covertype_path_fix.py
+    python scripts/test_covertype_path_fix.py
 """
 from __future__ import annotations
 
